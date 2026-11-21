@@ -109,5 +109,219 @@
         "text": "Now color it!"
       }
     ]
+  },
+  {
+    "id": "sun",
+    "title": "Sun",
+    "sticker": "guided_sun",
+    "steps": [
+      {
+        "pathSvg": "M0.5 0.3A0.2 0.2 0 1 1 0.5 0.3",
+        "voice": "guided_sun_1",
+        "text": "Draw a big circle."
+      },
+      {
+        "pathSvg": "M0.5 0.22L0.5 0.08M0.5 0.78L0.5 0.92M0.22 0.5L0.08 0.5M0.78 0.5L0.92 0.5M0.3 0.3L0.2 0.2M0.7 0.3L0.8 0.2M0.3 0.7L0.2 0.8M0.7 0.7L0.8 0.8",
+        "voice": "guided_sun_2",
+        "text": "Add sunshine lines all around."
+      },
+      {
+        "pathSvg": "M0.43 0.425A0.025 0.025 0 1 1 0.43 0.425M0.57 0.425A0.025 0.025 0 1 1 0.57 0.425M0.42 0.56C0.46 0.62 0.54 0.62 0.58 0.56",
+        "voice": "guided_sun_3",
+        "text": "Give it a happy face."
+      },
+      {
+        "pathSvg": "",
+        "voice": "mascot_now_color",
+        "text": "Now color it!"
+      }
+    ]
+  },
+  {
+    "id": "flower",
+    "title": "Flower",
+    "sticker": "guided_flower",
+    "steps": [
+      {
+        "pathSvg": "M0.5 0.28A0.07 0.07 0 1 1 0.5 0.28",
+        "voice": "guided_flower_1",
+        "text": "Draw a small circle in the middle."
+      },
+      {
+        "pathSvg": "M0.5 0.1A0.09 0.09 0 1 1 0.5 0.1M0.5 0.42A0.09 0.09 0 1 1 0.5 0.42M0.34 0.26A0.09 0.09 0 1 1 0.34 0.26M0.66 0.26A0.09 0.09 0 1 1 0.66 0.26",
+        "voice": "guided_flower_2",
+        "text": "Add round petals around it."
+      },
+      {
+        "pathSvg": "M0.5 0.6L0.5 0.92",
+        "voice": "guided_flower_3",
+        "text": "Draw a long stem."
+      },
+      {
+        "pathSvg": "M0.5 0.78C0.38 0.7 0.3 0.74 0.3 0.74C0.36 0.82 0.46 0.82 0.5 0.78M0.5 0.72C0.62 0.64 0.7 0.68 0.7 0.68C0.64 0.76 0.54 0.76 0.5 0.72",
+        "voice": "guided_flower_4",
+        "text": "Add two leaves."
+      },
+      {
+        "pathSvg": "",
+        "voice": "mascot_now_color",
+        "text": "Now color it!"
+      }
+    ]
+  },
+  {
+    "id": "tree",
+    "title": "Tree",
+    "sticker": "guided_tree",
+    "steps": [
+      {
+        "pathSvg": "M0.44 0.92L0.44 0.6L0.56 0.6L0.56 0.92",
+        "voice": "guided_tree_1",
+        "text": "Draw the tree trunk."
+      },
+      {
+        "pathSvg": "M0.5 0.16A0.22 0.22 0 1 1 0.5 0.16",
+        "voice": "guided_tree_2",
+        "text": "Add a big round top."
+      },
+      {
+        "pathSvg": "M0.42 0.29A0.03 0.03 0 1 1 0.42 0.29M0.58 0.39A0.03 0.03 0 1 1 0.58 0.39M0.5 0.22A0.03 0.03 0 1 1 0.5 0.22",
+        "voice": "guided_tree_3",
+        "text": "Put some apples on it."
+      },
+      {
+        "pathSvg": "",
+        "voice": "mascot_now_color",
+        "text": "Now color it!"
+      }
+    ]
+  },
+  {
+    "id": "rocket",
+    "title": "Rocket",
+    "sticker": "guided_rocket",
+    "steps": [
+      {
+        "pathSvg": "M0.5 0.08C0.66 0.24 0.64 0.5 0.62 0.68L0.38 0.68C0.36 0.5 0.34 0.24 0.5 0.08",
+        "voice": "guided_rocket_1",
+        "text": "Draw a tall pointy rocket."
+      },
+      {
+        "pathSvg": "M0.5 0.29A0.07 0.07 0 1 1 0.5 0.29",
+        "voice": "guided_rocket_2",
+        "text": "Add a round window."
+      },
+      {
+        "pathSvg": "M0.38 0.56L0.26 0.74L0.38 0.7M0.62 0.56L0.74 0.74L0.62 0.7",
+        "voice": "guided_rocket_3",
+        "text": "Add two fins."
+      },
+      {
+        "pathSvg": "M0.42 0.68L0.5 0.9L0.58 0.68",
+        "voice": "guided_rocket_4",
+        "text": "Draw the fire at the bottom."
+      },
+      {
+        "pathSvg": "",
+        "voice": "mascot_now_color",
+        "text": "Now color it!"
+      }
+    ]
+  },
+  {
+    "id": "car",
+    "title": "Car",
+    "sticker": "guided_car",
+    "steps": [
+      {
+        "pathSvg": "M0.12 0.66L0.12 0.5L0.3 0.5L0.38 0.34L0.64 0.34L0.74 0.5L0.88 0.5L0.88 0.66L0.12 0.66",
+        "voice": "guided_car_1",
+        "text": "Draw the car body."
+      },
+      {
+        "pathSvg": "M0.4 0.38L0.48 0.38L0.48 0.5L0.34 0.5ZM0.54 0.38L0.62 0.38L0.68 0.5L0.54 0.5Z",
+        "voice": "guided_car_2",
+        "text": "Add two windows."
+      },
+      {
+        "pathSvg": "M0.3 0.6A0.08 0.08 0 1 1 0.3 0.6M0.7 0.6A0.08 0.08 0 1 1 0.7 0.6",
+        "voice": "guided_car_3",
+        "text": "Draw two round wheels."
+      },
+      {
+        "pathSvg": "",
+        "voice": "mascot_now_color",
+        "text": "Now color it!"
+      }
+    ]
+  },
+  {
+    "id": "snowman",
+    "title": "Snowman",
+    "sticker": "guided_snowman",
+    "steps": [
+      {
+        "pathSvg": "M0.5 0.54A0.18 0.18 0 1 1 0.5 0.54",
+        "voice": "guided_snowman_1",
+        "text": "Draw a big snowball at the bottom."
+      },
+      {
+        "pathSvg": "M0.5 0.29A0.13 0.13 0 1 1 0.5 0.29",
+        "voice": "guided_snowman_2",
+        "text": "Put a smaller one on top."
+      },
+      {
+        "pathSvg": "M0.5 0.11A0.09 0.09 0 1 1 0.5 0.11",
+        "voice": "guided_snowman_3",
+        "text": "Add a little head."
+      },
+      {
+        "pathSvg": "M0.47 0.178A0.012 0.012 0 1 1 0.47 0.178M0.53 0.178A0.012 0.012 0 1 1 0.53 0.178M0.5 0.22L0.6 0.24L0.5 0.25",
+        "voice": "guided_snowman_4",
+        "text": "Give it eyes and a carrot nose."
+      },
+      {
+        "pathSvg": "M0.38 0.42L0.22 0.32M0.62 0.42L0.78 0.32",
+        "voice": "guided_snowman_5",
+        "text": "Add two stick arms."
+      },
+      {
+        "pathSvg": "",
+        "voice": "mascot_now_color",
+        "text": "Now color it!"
+      }
+    ]
+  },
+  {
+    "id": "butterfly",
+    "title": "Butterfly",
+    "sticker": "guided_butterfly",
+    "steps": [
+      {
+        "pathSvg": "M0.5 0.28L0.5 0.74",
+        "voice": "guided_butterfly_1",
+        "text": "Draw a long body."
+      },
+      {
+        "pathSvg": "M0.49 0.44C0.3 0.18 0.12 0.3 0.2 0.46C0.26 0.54 0.42 0.52 0.49 0.46M0.51 0.44C0.7 0.18 0.88 0.3 0.8 0.46C0.74 0.54 0.58 0.52 0.51 0.46",
+        "voice": "guided_butterfly_2",
+        "text": "Add two big wings on top."
+      },
+      {
+        "pathSvg": "M0.49 0.5C0.32 0.52 0.26 0.72 0.36 0.74C0.44 0.74 0.48 0.62 0.49 0.54M0.51 0.5C0.68 0.52 0.74 0.72 0.64 0.74C0.56 0.74 0.52 0.62 0.51 0.54",
+        "voice": "guided_butterfly_3",
+        "text": "Add two small wings below."
+      },
+      {
+        "pathSvg": "M0.48 0.28C0.44 0.18 0.4 0.16 0.38 0.16M0.52 0.28C0.56 0.18 0.6 0.16 0.62 0.16",
+        "voice": "guided_butterfly_4",
+        "text": "Draw two feelers."
+      },
+      {
+        "pathSvg": "",
+        "voice": "mascot_now_color",
+        "text": "Now color it!"
+      }
+    ]
   }
 ]

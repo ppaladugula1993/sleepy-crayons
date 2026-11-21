@@ -284,3 +284,5 @@ One entry per ticket (A1 rule 5): ticket ID, files changed, what works, anything
 ## Owner feedback: "too few options for kids"
 - Kid Home now shows every shelf at once as stacked sections (shelf tabs jump to a section and follow scrolling) instead of one shelf at a time. Guided Drawing and Flipbook now show in Little mode too (AR Wall still Big + supported devices only).
 - 7 new activities (29 tiles total): Pixel Art and Spin Art (Draw), Splat Paint and Memory Match (Play), Dot-to-Dot, Color Pop and Shape Builder (Learn). Files: `src/games/mini/*` (pure logic, tested in `__tests__/games/mini/mini.test.ts`), `src/screens/kid/mini/*`, routes in `app/(kid)/`, tile art in `src/components/kid/icons/`, intro voice lines. Free: Pixel Art, Splat Paint, Color Pop; Family: Spin Art, Memory, Dot-to-Dot, Shape Builder.
+
+- Content: coloring pages 3 → 31 (vector line art rendered to 2048 px PNG from `design/coloring-src/*.svg`, 5 categories, first 10 Free span all categories); guided lessons 3 → 10 (sun, flower, tree, rocket, car, snowman, butterfly) with voice lines and sticker rewards.

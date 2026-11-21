@@ -4,8 +4,8 @@ Everything below works today with placeholder content. Counts are what the spec 
 
 | Content | Where | Spec | Now | Notes |
 | --- | --- | --- | --- | --- |
-| Coloring pages (line art PNG, 1024 px, closed regions) | `assets/coloring/*.png` + `src/content/coloringPages.json` | 10 Free + more for Family (owner decides) | 3 (`car`, `cat`, `fish`) | Pure black lines on white, no gaps |
-| Guided drawing lessons | `src/content/guidedLessons.json` | owner decides | 3 | Step paths + spoken step text |
+| Coloring pages (line art PNG, 1024 px, closed regions) | `assets/coloring/*.png` + `src/content/coloringPages.json` | 30 (10 Free) | 31 (simple vector line art; sources in `design/coloring-src/*.svg`) | Replace with illustrator art when ready, same file names |
+| Guided drawing lessons | `src/content/guidedLessons.json` | owner decides | 10 | Step paths + spoken step text |
 | Voice recordings | `assets/voice/<key>.m4a` | 225 keys in `voiceLines.json` | 0 (all spoken by text-to-speech) | Missing files fall back to `expo-speech` |
 | Sound effects | `assets/sounds/*.m4a` | 21 | 21 placeholder files (+ notes) | Replace with final mixes, same names |
 | Music note samples | `assets/sounds/notes/` | per instrument | 10 placeholder files | Music activity |

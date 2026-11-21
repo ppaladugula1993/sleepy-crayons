@@ -289,6 +289,41 @@
       "id": "guided_fish",
       "title": "I drew a fish",
       "event": "GUIDED_DONE"
+    },
+    {
+      "id": "guided_sun",
+      "title": "I drew a sun",
+      "event": "GUIDED_DONE"
+    },
+    {
+      "id": "guided_flower",
+      "title": "I drew a flower",
+      "event": "GUIDED_DONE"
+    },
+    {
+      "id": "guided_tree",
+      "title": "I drew a tree",
+      "event": "GUIDED_DONE"
+    },
+    {
+      "id": "guided_rocket",
+      "title": "I drew a rocket",
+      "event": "GUIDED_DONE"
+    },
+    {
+      "id": "guided_car",
+      "title": "I drew a car",
+      "event": "GUIDED_DONE"
+    },
+    {
+      "id": "guided_snowman",
+      "title": "I drew a snowman",
+      "event": "GUIDED_DONE"
+    },
+    {
+      "id": "guided_butterfly",
+      "title": "I drew a butterfly",
+      "event": "GUIDED_DONE"
     }
   ],
   "daily": [

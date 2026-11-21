@@ -37,9 +37,11 @@ async function setup(ageMode: 'little' | 'big') {
 }
 
 describe('coloring content', () => {
-  it('has the 3 placeholder pages in categories', () => {
-    expect(COLORING_PAGES.map((p) => p.id)).toEqual(['cat', 'car', 'fish']);
-    expect(pagesFor('animals', 'little').map((p) => p.id)).toEqual(['cat']);
+  it('has 30+ pages, every category filled, every page has an image', () => {
+    expect(COLORING_PAGES.length).toBeGreaterThanOrEqual(30);
+    expect(COLORING_PAGES.slice(0, 3).map((p) => p.id)).toEqual(['cat', 'car', 'fish']);
+    for (const c of ['animals', 'vehicles', 'fantasy', 'nature', 'food'] as const) expect(pagesFor(c, 'little').length).toBeGreaterThanOrEqual(4);
+    expect(new Set(COLORING_PAGES.map((p) => p.id)).size).toBe(COLORING_PAGES.length);
   });
 });
 

@@ -21,9 +21,10 @@ let mockN = 0;
 jest.mock('@/utils/ids', () => ({ newId: () => `id-${++mockN}` }));
 
 describe('guided lessons content', () => {
-  it('has cat, house, fish; every step has a voice line; last step is "Now color it!"', () => {
+  it('has cat, house, fish and more; every step has a voice line; last step is "Now color it!"', () => {
     const lines: Record<string, string> = voiceLines;
-    expect(GUIDED_LESSONS.map((l) => l.id)).toEqual(['cat', 'house', 'fish']);
+    expect(GUIDED_LESSONS.map((l) => l.id).slice(0, 3)).toEqual(['cat', 'house', 'fish']);
+    expect(GUIDED_LESSONS.length).toBeGreaterThanOrEqual(10);
     for (const l of GUIDED_LESSONS) {
       for (const s of l.steps) expect(lines[s.voice]).toBeTruthy();
       expect(l.steps[l.steps.length - 1].text).toBe('Now color it!');
