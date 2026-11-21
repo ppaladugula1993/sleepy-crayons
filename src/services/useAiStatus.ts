@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 
 import { getMeta } from '@/db/repositories/metaRepo';
+import { isFeatureOn } from '@/state/features';
 
 import { CONSENT_KEY, isOnline } from './ai';
 import { useAuth } from './auth';
@@ -37,5 +38,6 @@ export function useAiStatus(): AiStatus {
     };
   }, []);
   const signedIn = !!email;
+  if (!isFeatureOn('ai')) return { online: false, consented: false, signedIn };
   return { online, consented: consentFlag && signedIn, signedIn };
 }

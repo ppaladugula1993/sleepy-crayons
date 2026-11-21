@@ -2,7 +2,8 @@
 import { initPurchases } from '@/services/purchases';
 
 export const FEATURES = {
-  magicSketch: true, // T-081
+  ai: false, // AI Magic parked by the owner: hides Magic shelf, Stories, mascot AI, digest, Magic settings (code kept)
+  magicSketch: false, // T-081 (needs ai)
   stickers: true, // T-059
   voices: true, // T-055
   worlds: true, // T-050–T-053
@@ -26,8 +27,8 @@ export function isFamilyTile(key: string): boolean {
   return FAMILY_TILES.has(key);
 }
 
-// Free coloring pages: the first 10 bundled pages (A5).
-export const FREE_COLORING_PAGES = 10;
+// Free coloring pages: the first 3 bundled pages (owner decision; Family unlocks the rest).
+export const FREE_COLORING_PAGES = 3;
 
 // True when a bundled coloring page needs Family (index in COLORING_PAGES order).
 export function isFamilyColoringPage(index: number): boolean {
@@ -41,6 +42,14 @@ export function isFamilyTrace(kind: string, id: string): boolean {
 
 // Brushes on Free (A5): crayon, marker, eraser, stamps; the rest need Family.
 export const FREE_BRUSHES: ReadonlySet<string> = new Set(['crayon', 'marker', 'eraser', 'stamp']);
+
+// Tiles hidden while AI is parked.
+export const AI_TILES: ReadonlySet<string> = new Set(['coloring_maker', 'magic_sketch', 'story_maker', 'stories']);
+
+// True when a Home tile should show.
+export function isTileEnabled(key: string): boolean {
+  return FEATURES.ai || !AI_TILES.has(key);
+}
 
 // Free plan kid limit.
 export const FREE_KIDS = 1;

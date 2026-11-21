@@ -24,7 +24,6 @@ import { DigestCard } from './DigestCard';
 const MENU: { label: string; route: string }[] = [
   { label: 'Kids', route: '/parent/profiles' },
   { label: 'Device lock', route: '/parent/device-lock' },
-  { label: 'Magic', route: '/parent/magic' },
   { label: 'Art & sharing', route: '/parent/art-sharing' },
   { label: 'Subscription', route: '/parent/subscription' },
   { label: 'Account', route: '/parent/account' },

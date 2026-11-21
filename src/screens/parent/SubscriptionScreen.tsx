@@ -10,8 +10,8 @@ import { buy, cachedFamily, currentOffering, restore } from '@/services/purchase
 import { paywallActive } from '@/state/features';
 import { colors, fonts, fontSize } from '@/theme/tokens';
 
-const FREE = 'Free Draw, 10 coloring pages, Aquarium, Trace A–E, Mixing Lab, My Gallery, Sticker Book, full time lock and parent controls, 1 kid.';
-const FAMILY = 'Everything: all activities, brushes and pages, up to 4 kids, backup, Family Gallery and printing.';
+const FREE = 'Free Draw, 3 coloring pages, Aquarium, Trace A–E, Mixing Lab, My Gallery, Sticker Book, full time lock and parent controls, 1 kid.';
+const FAMILY = 'Everything: all activities and brushes, 190+ coloring pages, up to 4 kids, backup, Family Gallery and printing.';
 
 // Subscription screen.
 export function SubscriptionScreen() {

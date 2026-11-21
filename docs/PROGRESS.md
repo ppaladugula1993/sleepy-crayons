@@ -288,3 +288,8 @@ One entry per ticket (A1 rule 5): ticket ID, files changed, what works, anything
 - 7 new activities (29 tiles total): Pixel Art and Spin Art (Draw), Splat Paint and Memory Match (Play), Dot-to-Dot, Color Pop and Shape Builder (Learn). Files: `src/games/mini/*` (pure logic, tested in `__tests__/games/mini/mini.test.ts`), `src/screens/kid/mini/*`, routes in `app/(kid)/`, tile art in `src/components/kid/icons/`, intro voice lines. Free: Pixel Art, Splat Paint, Color Pop; Family: Spin Art, Memory, Dot-to-Dot, Shape Builder.
 
 - Content: coloring pages 3 → 31 (vector line art rendered to 2048 px PNG from `design/coloring-src/*.svg`, 5 categories, first 10 Free span all categories); guided lessons 3 → 10 (sun, flower, tree, rocket, car, snowman, butterfly) with voice lines and sticker rewards.
+
+## Owner: park AI, more coloring pages, Free = 3 pages
+- `FEATURES.ai = false` hides every AI entry point (Magic shelf tiles, Stories, gallery "Magic", mascot Guess/Idea/Magic, weekly digest, parent "Magic" row). Server code and app code stay; flip the switch to bring it back.
+- 166 public-domain (CC0) coloring pages from Openclipart, hand-picked for kids, rendered to 1024 px pure black/white with lines thickened 1 px for clean tap-fill (`assets/coloring/oc_*.png`, sources in `assets/coloring/CREDITS.md`). Catalog now 197 pages in 7 categories (Animals 79, ABC & 123 34, Nature 23, Fantasy 21, Vehicles 16, Fun 14, Food 10).
+- Free plan: first 3 coloring pages (cat, car, fish); Family unlocks all.

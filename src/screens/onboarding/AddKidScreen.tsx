@@ -1,21 +1,21 @@
 // Onboarding 3: kid nickname (max 12), avatar, age band.
-import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
 
-import { KidForm } from "@/components/parent/KidForm";
-import { OnboardingFrame } from "@/components/parent/OnboardingFrame";
-import { AVATAR_IDS, type AvatarId } from "@/content/avatars";
-import { createKid, updateKid } from "@/db/repositories/kidRepo";
-import { getOnboardingKid, setOnboardingKid } from "@/services/onboarding";
-import type { AgeMode } from "@/types/models";
+import { KidForm } from '@/components/parent/KidForm';
+import { OnboardingFrame } from '@/components/parent/OnboardingFrame';
+import { AVATAR_IDS, type AvatarId } from '@/content/avatars';
+import { createKid, updateKid } from '@/db/repositories/kidRepo';
+import { getOnboardingKid, setOnboardingKid } from '@/services/onboarding';
+import type { AgeMode } from '@/types/models';
 
-import { useOnboardingStep } from "./useOnboardingStep";
+import { useOnboardingStep } from './useOnboardingStep';
 
 // Profile form; editing again (after Back) updates the same kid.
 export function AddKidScreen() {
-  useOnboardingStep("add-kid");
-  const [nickname, setNickname] = useState("");
-  const [avatar, setAvatar] = useState<AvatarId>("fox");
+  useOnboardingStep('add-kid');
+  const [nickname, setNickname] = useState('');
+  const [avatar, setAvatar] = useState<AvatarId>('fox');
   const [age, setAge] = useState<AgeMode | null>(null);
   const [existingId, setExistingId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -26,14 +26,10 @@ export function AddKidScreen() {
         if (!k) return;
         setExistingId(k.id);
         setNickname(k.nickname);
-        setAvatar(
-          AVATAR_IDS.includes(k.avatarId as AvatarId)
-            ? (k.avatarId as AvatarId)
-            : "fox",
-        );
+        setAvatar(AVATAR_IDS.includes(k.avatarId as AvatarId) ? (k.avatarId as AvatarId) : 'fox');
         setAge(k.ageMode);
       })
-      .catch((e: unknown) => console.warn("[onboarding] load kid failed", e));
+      .catch((e: unknown) => console.warn('[onboarding] load kid failed', e));
   }, []);
 
   const valid = nickname.trim().length > 0 && age !== null;
@@ -56,21 +52,16 @@ export function AddKidScreen() {
         });
         await setOnboardingKid(kid.id);
       }
-      router.push("/onboarding/time-rules");
+      router.push('/onboarding/time-rules');
     } catch (e) {
-      console.warn("[onboarding] save kid failed", e);
+      console.warn('[onboarding] save kid failed', e);
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <OnboardingFrame
-      title="Who will play?"
-      onBack={() => router.back()}
-      onNext={onNext}
-      nextDisabled={!valid || busy}
-    >
+    <OnboardingFrame title="Who will play?" onBack={() => router.back()} onNext={onNext} nextDisabled={!valid || busy}>
       <KidForm
         value={{ nickname, avatar, age }}
         onChange={(v) => {

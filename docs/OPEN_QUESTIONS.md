@@ -12,3 +12,6 @@ Write the ticket ID with each question (A1 rule 6).
 ## T-096 gating
 - Family gating turns on only when `EXPO_PUBLIC_RC_IOS_KEY` / `EXPO_PUBLIC_RC_ANDROID_KEY` are set; dev builds stay fully open.
 - Free limits inside activities are wired: first 10 bundled coloring pages, trace letters A–E (numbers/shapes need Family). Brushes: Free shows crayon, marker, eraser, stamps; watercolor/glitter/neon are hidden on Free.
+
+## YouTube / video content
+- No YouTube work exists in the repo. Embedding YouTube conflicts with Apple Kids Category and Google Families rules (third-party ads/tracking, links out of the app). If wanted, options: (a) our own short how-to-draw videos bundled or streamed from Supabase Storage, (b) YouTube links only inside the parent zone behind the gate. Owner to decide.

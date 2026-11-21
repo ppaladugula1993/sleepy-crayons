@@ -1,11 +1,11 @@
 // Kid profile fields: nickname (max 12), avatar, age band. Used by onboarding and the parent zone.
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Avatar } from "@/components/kid/Avatar";
-import { AVATAR_IDS, type AvatarId } from "@/content/avatars";
-import { MAX_NICKNAME } from "@/db/repositories/kidRepo";
-import { border, colors, fonts, fontSize, radius, space } from "@/theme/tokens";
-import type { AgeMode } from "@/types/models";
+import { Avatar } from '@/components/kid/Avatar';
+import { AVATAR_IDS, type AvatarId } from '@/content/avatars';
+import { MAX_NICKNAME } from '@/db/repositories/kidRepo';
+import { border, colors, fonts, fontSize, radius, space } from '@/theme/tokens';
+import type { AgeMode } from '@/types/models';
 
 export interface KidFormValue {
   nickname: string;
@@ -14,13 +14,7 @@ export interface KidFormValue {
 }
 
 // Controlled form.
-export function KidForm({
-  value,
-  onChange,
-}: {
-  value: KidFormValue;
-  onChange: (v: KidFormValue) => void;
-}) {
+export function KidForm({ value, onChange }: { value: KidFormValue; onChange: (v: KidFormValue) => void }) {
   const { nickname, avatar, age } = value;
   return (
     <>
@@ -29,9 +23,7 @@ export function KidForm({
         <TextInput
           accessibilityLabel="Nickname"
           value={nickname}
-          onChangeText={(t) =>
-            onChange({ nickname: t.slice(0, MAX_NICKNAME), avatar, age })
-          }
+          onChangeText={(t) => onChange({ nickname: t.slice(0, MAX_NICKNAME), avatar, age })}
           maxLength={MAX_NICKNAME}
           placeholder="A nickname, not a full name"
           placeholderTextColor={colors.inkMuted}
@@ -63,8 +55,8 @@ export function KidForm({
         <View style={styles.row}>
           {(
             [
-              ["little", "3–5"],
-              ["big", "6–8"],
+              ['little', '3–5'],
+              ['big', '6–8'],
             ] as const
           ).map(([mode, label]) => (
             <Pressable
@@ -107,15 +99,15 @@ const styles = StyleSheet.create({
     fontSize: fontSize.body,
     color: colors.ink,
   },
-  avatars: { flexDirection: "row", flexWrap: "wrap", gap: space.md },
+  avatars: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   avatar: {
     borderRadius: radius.round,
     borderWidth: border.normal,
-    borderColor: "transparent",
+    borderColor: 'transparent',
     padding: 2,
   },
   avatarOn: { borderColor: colors.ink },
-  row: { flexDirection: "row", gap: space.md },
+  row: { flexDirection: 'row', gap: space.md },
   choice: {
     flex: 1,
     height: 56,
@@ -123,8 +115,8 @@ const styles = StyleSheet.create({
     borderWidth: border.thin,
     borderColor: colors.borderNeutral,
     backgroundColor: colors.surface,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   choiceOn: {
     borderWidth: border.normal,

@@ -30,11 +30,21 @@ describe('print + gallery + gating', () => {
 
 describe('in-activity free limits', () => {
   const { isFamilyColoringPage, isFamilyTrace } = jest.requireActual<typeof import('@/state/features')>('@/state/features');
-  it('frees the first 10 coloring pages and letters A–E', () => {
-    expect(isFamilyColoringPage(9)).toBe(false);
-    expect(isFamilyColoringPage(10)).toBe(true);
+  it('frees the first 3 coloring pages and letters A–E', () => {
+    expect(isFamilyColoringPage(2)).toBe(false);
+    expect(isFamilyColoringPage(3)).toBe(true);
     expect(isFamilyTrace('letter', 'E')).toBe(false);
     expect(isFamilyTrace('letter', 'F')).toBe(true);
     expect(isFamilyTrace('number', '1')).toBe(true);
+  });
+});
+
+describe('AI parked', () => {
+  const { isTileEnabled, FEATURES } = jest.requireActual<typeof import('@/state/features')>('@/state/features');
+  it('hides AI tiles while the switch is off', () => {
+    expect(FEATURES.ai).toBe(false);
+    expect(isTileEnabled('magic_sketch')).toBe(false);
+    expect(isTileEnabled('stories')).toBe(false);
+    expect(isTileEnabled('draw')).toBe(true);
   });
 });

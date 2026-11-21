@@ -53,7 +53,7 @@ describe('Gallery', () => {
     expect(router.push).toHaveBeenCalledWith({ pathname: '/gallery/[artworkId]', params: { artworkId: 'art-1' } });
   });
 
-  it('detail: favorite, keep drawing, hold to trash; sticker and Magic buttons shown', async () => {
+  it('detail: favorite, keep drawing, hold to trash; sticker shown, Magic hidden while AI is parked', async () => {
     await seed();
     jest.mocked(useLocalSearchParams).mockReturnValue({ artworkId: 'art-1' });
     await render(<GalleryDetailScreen />);
@@ -61,7 +61,7 @@ describe('Gallery', () => {
     await waitFor(async () => expect((await getArtwork('art-1'))?.isFavorite).toBe(true));
     expect(screen.queryByLabelText('Replay')).toBeNull();
     expect(screen.getByLabelText('Make a sticker')).toBeTruthy();
-    expect(screen.getByLabelText('Magic')).toBeTruthy();
+    expect(screen.queryByLabelText('Magic')).toBeNull(); // AI parked (FEATURES.ai = false)
     await fireEvent.press(screen.getByLabelText('Keep drawing'));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/draw', params: { artworkId: 'art-1' } });
     await fireEvent(screen.getByLabelText('Hold to trash'), 'longPress');
