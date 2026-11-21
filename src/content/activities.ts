@@ -3,6 +3,8 @@ import type { ComponentType } from 'react';
 
 import type { TintKey } from '@/components/kid/ActivityTile';
 import { AquariumArt } from '@/components/kid/icons/AquariumArt';
+import { ColorPopArt } from '@/components/kid/icons/ColorPopArt';
+import { DotsArt } from '@/components/kid/icons/DotsArt';
 import { ArWallArt } from '@/components/kid/icons/ArWallArt';
 import { ColoringArt } from '@/components/kid/icons/ColoringArt';
 import { ColoringMakerArt } from '@/components/kid/icons/ColoringMakerArt';
@@ -14,17 +16,22 @@ import type { IconProps } from '@/components/kid/icons/IconProps';
 import { JigsawArt } from '@/components/kid/icons/JigsawArt';
 import { KaleidoscopeArt } from '@/components/kid/icons/KaleidoscopeArt';
 import { MagicSketchArt } from '@/components/kid/icons/MagicSketchArt';
+import { MemoryArt } from '@/components/kid/icons/MemoryArt';
 import { MixingArt } from '@/components/kid/icons/MixingArt';
 import { MuseumArt } from '@/components/kid/icons/MuseumArt';
 import { MusicArt } from '@/components/kid/icons/MusicArt';
 import { PaperArt } from '@/components/kid/icons/PaperArt';
+import { PixelArt } from '@/components/kid/icons/PixelArt';
 import { RacetrackArt } from '@/components/kid/icons/RacetrackArt';
 import { RampsArt } from '@/components/kid/icons/RampsArt';
+import { ShapesArt } from '@/components/kid/icons/ShapesArt';
 import { ShelfDrawArt } from '@/components/kid/icons/ShelfDrawArt';
 import { ShelfLearnArt } from '@/components/kid/icons/ShelfLearnArt';
 import { ShelfMagicArt } from '@/components/kid/icons/ShelfMagicArt';
 import { ShelfPlayArt } from '@/components/kid/icons/ShelfPlayArt';
 import { ShelfStuffArt } from '@/components/kid/icons/ShelfStuffArt';
+import { SpinArt } from '@/components/kid/icons/SpinArt';
+import { SplatArt } from '@/components/kid/icons/SplatArt';
 import { StickerBookArt } from '@/components/kid/icons/StickerBookArt';
 import { StoriesArt } from '@/components/kid/icons/StoriesArt';
 import { StoryMakerArt } from '@/components/kid/icons/StoryMakerArt';
@@ -38,6 +45,7 @@ export type TileKey =
   | 'draw' | 'coloring' | 'guided' | 'kaleidoscope' | 'flipbook' | 'paper'
   | 'aquarium' | 'racetrack' | 'zoo' | 'ramps' | 'music' | 'jigsaw' | 'arwall'
   | 'trace' | 'mixing'
+  | 'pixel' | 'spin' | 'splat' | 'memory' | 'dots' | 'colorpop' | 'shapes'
   | 'coloring_maker' | 'magic_sketch' | 'story_maker'
   | 'gallery' | 'stories' | 'museum' | 'stickers';
 
@@ -72,19 +80,26 @@ export const SHELVES: ShelfDef[] = [
 export const TILES: TileDef[] = [
   { key: 'draw', title: 'Free Draw', shelf: 'draw', tint: 'tomato', route: '/draw', Art: FreeDrawArt },
   { key: 'coloring', title: 'Coloring', shelf: 'draw', tint: 'sun', route: '/coloring', Art: ColoringArt },
-  { key: 'guided', title: 'Guided Drawing', shelf: 'draw', tint: 'grape', route: '/guided', Art: GuidedArt, bigOnly: true },
+  { key: 'guided', title: 'Guided Drawing', shelf: 'draw', tint: 'grape', route: '/guided', Art: GuidedArt },
   { key: 'kaleidoscope', title: 'Kaleidoscope', shelf: 'draw', tint: 'pink', route: '/kaleidoscope', Art: KaleidoscopeArt },
-  { key: 'flipbook', title: 'Flipbook', shelf: 'draw', tint: 'sky', route: '/flipbook', Art: FlipbookArt, bigOnly: true },
+  { key: 'flipbook', title: 'Flipbook', shelf: 'draw', tint: 'sky', route: '/flipbook', Art: FlipbookArt },
   { key: 'paper', title: 'Paper Comes Alive', shelf: 'draw', tint: 'orange', route: '/paper', Art: PaperArt },
+  { key: 'pixel', title: 'Pixel Art', shelf: 'draw', tint: 'leaf', route: '/pixel', Art: PixelArt },
+  { key: 'spin', title: 'Spin Art', shelf: 'draw', tint: 'pink', route: '/spin', Art: SpinArt },
   { key: 'aquarium', title: 'Aquarium', shelf: 'play', tint: 'sky', route: '/aquarium', Art: AquariumArt },
   { key: 'racetrack', title: 'Racetrack', shelf: 'play', tint: 'tomato', route: '/racetrack', Art: RacetrackArt },
   { key: 'zoo', title: 'Zoo', shelf: 'play', tint: 'leaf', route: '/zoo', Art: ZooArt },
   { key: 'ramps', title: 'Ramps & Rollers', shelf: 'play', tint: 'orange', route: '/ramps', Art: RampsArt },
   { key: 'music', title: 'Music Paint', shelf: 'play', tint: 'grape', route: '/music', Art: MusicArt },
   { key: 'jigsaw', title: 'Jigsaw', shelf: 'play', tint: 'pink', route: '/jigsaw', Art: JigsawArt },
+  { key: 'splat', title: 'Splat Paint', shelf: 'play', tint: 'sun', route: '/splat', Art: SplatArt },
+  { key: 'memory', title: 'Memory Match', shelf: 'play', tint: 'grape', route: '/memory', Art: MemoryArt },
   { key: 'arwall', title: 'AR Wall', shelf: 'play', tint: 'navy', route: '/arwall', Art: ArWallArt, bigOnly: true, needsAr: true },
   { key: 'trace', title: 'Trace & Learn', shelf: 'learn', tint: 'leaf', route: '/trace', Art: TraceArt },
   { key: 'mixing', title: 'Mixing Lab', shelf: 'learn', tint: 'grape', route: '/mixing-lab', Art: MixingArt },
+  { key: 'dots', title: 'Dot-to-Dot', shelf: 'learn', tint: 'sun', route: '/dots', Art: DotsArt },
+  { key: 'colorpop', title: 'Color Pop', shelf: 'learn', tint: 'sky', route: '/color-pop', Art: ColorPopArt },
+  { key: 'shapes', title: 'Shape Builder', shelf: 'learn', tint: 'orange', route: '/shapes', Art: ShapesArt },
   { key: 'coloring_maker', title: 'Page Maker', shelf: 'magic', tint: 'grape', route: '/magic/coloring-maker', Art: ColoringMakerArt, magic: true },
   { key: 'magic_sketch', title: 'Magic Sketch', shelf: 'magic', tint: 'pink', route: '/magic/sketch', Art: MagicSketchArt, magic: true },
   { key: 'story_maker', title: 'Story Maker', shelf: 'magic', tint: 'sun', route: '/magic/story-maker', Art: StoryMakerArt, magic: true },

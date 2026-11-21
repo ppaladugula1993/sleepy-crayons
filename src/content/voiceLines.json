@@ -223,5 +223,12 @@
   "guided_fish_2": "Add a triangle tail.",
   "guided_fish_3": "Give it an eye.",
   "guided_fish_4": "Draw a fin on top.",
-  "guided_fish_5": "Make some bubbles."
+  "guided_fish_5": "Make some bubbles.",
+  "intro_pixel": "Tap the squares to make a picture!",
+  "intro_spin": "Touch the spinning paper to drip paint!",
+  "intro_splat": "Tap anywhere to splat some paint!",
+  "intro_memory": "Find the matching pairs!",
+  "intro_dots": "Tap the dots in order, one, two, three!",
+  "intro_colorpop": "Pop the bubbles of the right color!",
+  "intro_shapes": "Tap a shape, then drag it to build something!"
 }

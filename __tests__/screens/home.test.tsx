@@ -17,14 +17,15 @@ jest.mock('@/utils/ids', () => ({ newId: () => `kid-${++mockN}` }));
 
 describe('activities catalog', () => {
   it('matches the A5 shelf table order', () => {
-    expect(visibleTiles('draw', 'big', { arSupported: true }).map((t) => t.key)).toEqual(['draw', 'coloring', 'guided', 'kaleidoscope', 'flipbook', 'paper']);
-    expect(visibleTiles('play', 'big', { arSupported: true }).map((t) => t.key)).toEqual(['aquarium', 'racetrack', 'zoo', 'ramps', 'music', 'jigsaw', 'arwall']);
-    expect(visibleTiles('learn', 'big', { arSupported: false }).map((t) => t.key)).toEqual(['trace', 'mixing']);
+    expect(visibleTiles('draw', 'big', { arSupported: true }).map((t) => t.key)).toEqual(['draw', 'coloring', 'guided', 'kaleidoscope', 'flipbook', 'paper', 'pixel', 'spin']);
+    expect(visibleTiles('play', 'big', { arSupported: true }).map((t) => t.key)).toEqual(['aquarium', 'racetrack', 'zoo', 'ramps', 'music', 'jigsaw', 'splat', 'memory', 'arwall']);
+    expect(visibleTiles('learn', 'big', { arSupported: false }).map((t) => t.key)).toEqual(['trace', 'mixing', 'dots', 'colorpop', 'shapes']);
     expect(visibleTiles('magic', 'big', { arSupported: false }).map((t) => t.key)).toEqual(['coloring_maker', 'magic_sketch', 'story_maker']);
     expect(visibleTiles('stuff', 'big', { arSupported: false }).map((t) => t.key)).toEqual(['gallery', 'stories', 'museum', 'stickers']);
   });
   it('Little mode hides Big-only tiles; no AR hides AR Wall', () => {
-    expect(visibleTiles('draw', 'little', { arSupported: true }).map((t) => t.key)).toEqual(['draw', 'coloring', 'kaleidoscope', 'paper']);
+    expect(visibleTiles('draw', 'little', { arSupported: true }).map((t) => t.key)).toEqual(['draw', 'coloring', 'guided', 'kaleidoscope', 'flipbook', 'paper', 'pixel', 'spin']);
+    expect(visibleTiles('play', 'little', { arSupported: true }).map((t) => t.key)).not.toContain('arwall');
     expect(visibleTiles('play', 'big', { arSupported: false }).map((t) => t.key)).not.toContain('arwall');
   });
   it('every tile and shelf has a voice line and labels are short', () => {

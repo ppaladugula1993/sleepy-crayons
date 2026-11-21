@@ -280,3 +280,7 @@ One entry per ticket (A1 rule 5): ticket ID, files changed, what works, anything
 
 ## Supabase setup
 - Live project `oagidmdqcnwiuaavssie`: migrations 0001–0003 applied (tables, RLS, private `art` bucket + policies, AI tables, hardening). Added `supabase/functions/ai` router (app now invokes `ai/<name>`), default text model `claude-haiku-5-5`. Edge functions deployed via connector: `ai` (JWT), `delete-account` (JWT), `family-gallery` and `rc-webhook` (no JWT; own checks). Smoke-tested: bad gallery token → "This link is turned off.", unauthenticated ai/webhook → 401. Security advisor: only INFO (app_config has RLS without policies — intended, server-only). Secrets AI_TEXT_API_KEY, AI_IMAGE_API_KEY, RC_WEBHOOK_SECRET still to be entered by the owner.
+
+## Owner feedback: "too few options for kids"
+- Kid Home now shows every shelf at once as stacked sections (shelf tabs jump to a section and follow scrolling) instead of one shelf at a time. Guided Drawing and Flipbook now show in Little mode too (AR Wall still Big + supported devices only).
+- 7 new activities (29 tiles total): Pixel Art and Spin Art (Draw), Splat Paint and Memory Match (Play), Dot-to-Dot, Color Pop and Shape Builder (Learn). Files: `src/games/mini/*` (pure logic, tested in `__tests__/games/mini/mini.test.ts`), `src/screens/kid/mini/*`, routes in `app/(kid)/`, tile art in `src/components/kid/icons/`, intro voice lines. Free: Pixel Art, Splat Paint, Color Pop; Family: Spin Art, Memory, Dot-to-Dot, Shape Builder.
