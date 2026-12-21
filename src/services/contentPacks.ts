@@ -1,4 +1,4 @@
-// Content packs: extra coloring pages listed in a catalog on Supabase Storage (public `content` bucket).
+// Content packs: extra coloring pages listed in a catalog.json on any static host (EXPO_PUBLIC_CONTENT_URL, e.g. Vercel Blob).
 // Lets the owner add pages without any app release. Pages are downloaded once and kept for offline use.
 import { Directory, File, Paths } from 'expo-file-system';
 import { z } from 'zod';
@@ -36,17 +36,23 @@ export interface PackPage {
 // Relative path of a downloaded pack page.
 export const packPagePath = (id: string) => `content/pages/${id}.png`;
 
-// Public URL of the catalog, or null without a Supabase URL.
-export function catalogUrl(): string | null {
-  const base = process.env.EXPO_PUBLIC_SUPABASE_URL;
-  return base ? `${base}/storage/v1/object/public/content/catalog.json` : null;
+// Content host base URL (no trailing slash), or null when not set.
+export function contentBase(): string | null {
+  const b = process.env.EXPO_PUBLIC_CONTENT_URL;
+  return b ? b.replace(/\/+$/, '') : null;
 }
 
-// Validates a catalog; null when it is not a valid catalog. Only https URLs on the same Supabase project are kept.
-export function parseCatalog(raw: unknown, base = process.env.EXPO_PUBLIC_SUPABASE_URL ?? ''): Catalog | null {
+// URL of the catalog, or null without a content host.
+export function catalogUrl(): string | null {
+  const base = contentBase();
+  return base ? `${base}/catalog.json` : null;
+}
+
+// Validates a catalog; null when it is not a valid catalog. Only https URLs under the content host are kept.
+export function parseCatalog(raw: unknown, base = contentBase() ?? ''): Catalog | null {
   const r = catalogSchema.safeParse(raw);
   if (!r.success) return null;
-  return { ...r.data, pages: r.data.pages.filter((p) => base !== '' && p.url.startsWith(`${base}/storage/v1/object/public/content/`)) };
+  return { ...r.data, pages: r.data.pages.filter((p) => base.startsWith('https://') && p.url.startsWith(`${base}/`)) };
 }
 
 // Downloads the catalog and any new pages. Quiet on failure (offline, no catalog yet).

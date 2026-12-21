@@ -10,8 +10,7 @@ import { SettingRow } from '@/components/parent/SettingRow';
 import { getMeta, setMeta } from '@/db/repositories/metaRepo';
 import { hasAiConsent } from '@/services/ai';
 import { giveAiConsent, NICKNAME_KEY, revokeAiConsent } from '@/services/aiConsent';
-import { useAuth } from '@/services/auth';
-import { getSupabase } from '@/services/supabase';
+import { useAccount } from '@/services/account';
 import { colors, fonts, fontSize } from '@/theme/tokens';
 
 export const CONSENT_POINTS = [
@@ -27,29 +26,16 @@ const LABELS: Record<string, string> = { coloring_page: 'Coloring pages', magic_
 
 // Magic settings screen.
 export function MagicSettingsScreen() {
-  const { email } = useAuth();
+  const { account } = useAccount();
   const [on, setOn] = useState(false);
   const [nick, setNick] = useState(false);
-  const [usage, setUsage] = useState<Record<string, number>>({});
+  const [usage] = useState<Record<string, number>>({}); // per-feature counts come from the AI server when it returns
   const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
     hasAiConsent().then(setOn).catch(() => undefined);
     getMeta(NICKNAME_KEY).then((v) => setNick(v === '1')).catch(() => undefined);
-    const sb = getSupabase();
-    if (!sb || !email) return;
-    const start = new Date();
-    start.setUTCHours(0, 0, 0, 0);
-    sb.from('ai_usage')
-      .select('feature')
-      .eq('status', 'ok')
-      .gte('created_at', start.toISOString())
-      .then(({ data }) => {
-        const counts: Record<string, number> = {};
-        for (const r of (data ?? []) as { feature: string }[]) counts[r.feature] = (counts[r.feature] ?? 0) + 1;
-        setUsage(counts);
-      });
-  }, [email]);
+  }, []);
 
   const turnOn = async () => {
     const ok = await giveAiConsent();
@@ -57,7 +43,7 @@ export function MagicSettingsScreen() {
     setMsg(ok ? null : 'Could not turn on Magic. Check the internet connection.');
   };
 
-  if (!email) {
+  if (!account) {
     return (
       <ParentScreen title="Magic">
         <Text style={styles.note}>Magic needs a parent account first.</Text>

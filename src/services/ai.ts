@@ -1,7 +1,7 @@
 // App client for AI Magic (A7): online + consent checks, one call per feature, error code → mascot line.
 import { getMeta } from '@/db/repositories/metaRepo';
 
-import { getSupabase } from './supabase';
+import { useAccountStore } from './account';
 
 export type AiCode = 'NEEDS_CONSENT' | 'NEEDS_PLAN' | 'CAP_REACHED' | 'BLOCKED' | 'BAD_INPUT' | 'PROVIDER_ERROR' | 'UNAUTHORIZED';
 export type AiFailure = AiCode | 'OFFLINE' | 'TIMEOUT';
@@ -35,14 +35,19 @@ export function mascotLineFor(code: AiFailure): MascotLine {
   }
 }
 
-// Quick reachability check of Supabase (3 s); NetInfo is not allowed.
+// AI server base URL (AI is parked: unset means Magic is offline). The server code lives in git history (supabase/functions).
+export function aiUrl(): string | null {
+  return process.env.EXPO_PUBLIC_AI_URL || null;
+}
+
+// Quick reachability check of the AI server (3 s); NetInfo is not allowed.
 export async function isOnline(): Promise<boolean> {
-  const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  const url = aiUrl();
   if (!url) return false;
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), HEALTH_TIMEOUT_MS);
   try {
-    const res = await fetch(`${url}/auth/v1/health`, { signal: ctl.signal, headers: { apikey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '' } });
+    const res = await fetch(`${url}/health`, { signal: ctl.signal });
     return res.status < 500;
   } catch {
     return false;
@@ -56,21 +61,22 @@ export async function hasAiConsent(): Promise<boolean> {
   return (await getMeta(CONSENT_KEY)) === '1';
 }
 
-// Calls one edge function with the parent's token (attached by supabase-js) and a 60 s timeout.
+// Calls one AI feature on the AI server with a 60 s timeout (account id sent so the server can apply caps).
 export async function callAi<T>(fn: string, body: Record<string, unknown>): Promise<AiResult<T>> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, code: 'UNAUTHORIZED' };
+  const url = aiUrl();
+  const account = useAccountStore.getState().account;
+  if (!url) return { ok: false, code: 'OFFLINE' };
+  if (!account) return { ok: false, code: 'UNAUTHORIZED' };
   if (!(await hasAiConsent())) return { ok: false, code: 'NEEDS_CONSENT' };
   if (!(await isOnline())) return { ok: false, code: 'OFFLINE' };
-  if (!(await sb.auth.getSession()).data.session) return { ok: false, code: 'UNAUTHORIZED' };
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<AiResult<T>>((resolve) => {
     timer = setTimeout(() => resolve({ ok: false, code: 'TIMEOUT' }), AI_TIMEOUT_MS);
   });
   const call = (async (): Promise<AiResult<T>> => {
-    const { data, error } = await sb.functions.invoke(`ai/${fn}`, { body });
-    if (error || !data) return { ok: false, code: 'PROVIDER_ERROR' };
-    return data as AiResult<T>;
+    const res = await fetch(`${url}/${fn}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Account': account.id }, body: JSON.stringify(body) });
+    if (!res.ok) return { ok: false, code: 'PROVIDER_ERROR' };
+    return (await res.json()) as AiResult<T>;
   })().catch((): AiResult<T> => ({ ok: false, code: 'PROVIDER_ERROR' }));
   const out = await Promise.race([call, timeout]);
   if (timer) clearTimeout(timer);

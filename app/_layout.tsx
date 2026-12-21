@@ -13,7 +13,8 @@ import { LockGate } from '@/lock/LockGate';
 import { preloadSounds } from '@/services/audio';
 import { syncContentPacks } from '@/services/contentPacks';
 import { refreshEntitlement } from '@/services/purchases';
-import { startSyncLoop } from '@/services/sync';
+import { loadAccount } from '@/services/account';
+import { startSyncLoop } from '@/services/backup';
 import { colors } from '@/theme/tokens';
 import { isTabletSize } from '@/theme/useLayout';
 
@@ -39,6 +40,7 @@ export default function RootLayout() {
       console.warn('[layout] orientation lock failed', error),
     );
     preloadSounds().catch((error: unknown) => console.warn('[layout] preload sounds failed', error));
+    loadAccount().catch(() => undefined);
     refreshEntitlement().catch(() => undefined);
     syncContentPacks().catch(() => undefined);
     const stopSync = startSyncLoop();

@@ -1,35 +1,42 @@
-// Parent zone → Account (A5): sign in with a magic link / sign out, change PIN, delete all data, privacy + support.
+// Parent zone → Account (A5): sign in with Google or Apple / sign out, restore a backup, change PIN, delete all data.
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Alert, Linking, StyleSheet, Text, TextInput } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Alert, Linking, StyleSheet, Text } from 'react-native';
 
 import { ParentButton } from '@/components/parent/ParentButton';
 import { ParentCard } from '@/components/parent/ParentCard';
 import { ParentScreen } from '@/components/parent/ParentScreen';
 import { SettingRow } from '@/components/parent/SettingRow';
 import { PRIVACY_URL, SUPPORT_URL } from '@/content/links';
-import { sendMagicLink, signOut, useAuth } from '@/services/auth';
+import { appleAvailable, googleConfigured, signInWithApple, signInWithGoogle, signOutAccount, useAccount } from '@/services/account';
+import { restoreBackup } from '@/services/backup';
 import { deleteAllData } from '@/services/deleteAll';
-import { getSupabase } from '@/services/supabase';
-import { border, colors, fonts, fontSize, space } from '@/theme/tokens';
+import { colors, fonts, fontSize } from '@/theme/tokens';
 
 // Account screen.
 export function AccountScreen() {
-  const { email, ready } = useAuth();
-  const [input, setInput] = useState('');
-  const [sent, setSent] = useState(false);
-  const configured = getSupabase() !== null;
+  const { account, ready } = useAccount();
+  const [apple, setApple] = useState(false);
+  const [busy, setBusy] = useState(false);
 
-  const send = async () => {
-    if (!/^\S+@\S+\.\S+$/.test(input.trim())) {
-      Alert.alert('Check the email address');
-      return;
+  useEffect(() => {
+    appleAvailable().then(setApple).catch(() => undefined);
+  }, []);
+
+  const restore = async () => {
+    setBusy(true);
+    try {
+      const n = await restoreBackup();
+      Alert.alert(n > 0 ? 'Restored' : 'Nothing to restore', n > 0 ? `${n} drawings and your kids' profiles are back.` : 'No backup was found in this Google account.');
+    } catch {
+      Alert.alert('Could not restore', 'Check the internet connection and try again.');
+    } finally {
+      setBusy(false);
     }
-    setSent(await sendMagicLink(input));
   };
 
   const confirmDelete = () =>
-    Alert.alert('Delete all data?', 'This deletes every drawing, kid profile and setting on this device and, if you have an account, everything we store online. This cannot be undone.', [
+    Alert.alert('Delete all data?', 'This deletes every drawing, kid profile and setting on this device and, if you use Google backup, the backup and Family Gallery in your Google Drive. This cannot be undone.', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete everything',
@@ -37,38 +44,27 @@ export function AccountScreen() {
         onPress: () =>
           void deleteAllData().then((ok) => {
             if (ok) router.replace('/onboarding/welcome');
-            else Alert.alert('Could not delete the online account', 'Check the internet connection and try again.');
+            else Alert.alert('Could not delete the Google Drive copy', 'Check the internet connection and try again.');
           }),
       },
     ]);
 
+  const who = account ? (account.email ?? account.name ?? (account.provider === 'apple' ? 'Apple account' : 'Google account')) : '';
   return (
     <ParentScreen title="Account">
       <ParentCard title="Parent account">
-        {!configured ? (
-          <Text style={styles.note}>Online features are not set up in this build.</Text>
-        ) : !ready ? null : email ? (
+        {!ready ? null : account ? (
           <>
-            <Text style={styles.value}>{`Signed in as ${email}`}</Text>
-            <ParentButton label="Sign out" variant="secondary" onPress={() => void signOut()} />
+            <Text style={styles.value}>{`Signed in with ${account.provider === 'google' ? 'Google' : 'Apple'}: ${who}`}</Text>
+            {account.provider === 'google' ? <ParentButton label="Restore from Google Drive" variant="secondary" disabled={busy} onPress={() => void restore()} /> : null}
+            {account.provider === 'apple' ? <Text style={styles.note}>Backup and the Family Gallery use Google Drive. Sign in with Google to use them.</Text> : null}
+            <ParentButton label="Sign out" variant="secondary" onPress={() => void signOutAccount()} />
           </>
-        ) : sent ? (
-          <Text style={styles.note}>Check your email and open the link on this device.</Text>
         ) : (
           <>
-            <Text style={styles.note}>Optional. Lets you back up art, turn on Magic and share a Family Gallery. We only use your email to sign you in.</Text>
-            <TextInput
-              accessibilityLabel="Email"
-              value={input}
-              onChangeText={setInput}
-              autoCapitalize="none"
-              autoComplete="email"
-              keyboardType="email-address"
-              placeholder="you@example.com"
-              placeholderTextColor={colors.inkMuted}
-              style={styles.input}
-            />
-            <ParentButton label="Send sign-in link" onPress={() => void send()} />
+            <Text style={styles.note}>Optional. Backs up art to your own Google Drive, shares a Family Gallery and keeps purchases on a new device. We never see your password.</Text>
+            {googleConfigured() ? <ParentButton label="Sign in with Google" onPress={() => void signInWithGoogle()} /> : <Text style={styles.note}>Google sign-in is not set up in this build.</Text>}
+            {apple ? <ParentButton label="Sign in with Apple" variant="secondary" onPress={() => void signInWithApple()} /> : null}
           </>
         )}
       </ParentCard>
@@ -85,5 +81,4 @@ export function AccountScreen() {
 const styles = StyleSheet.create({
   note: { fontFamily: fonts.body, fontSize: fontSize.label, color: colors.inkMuted },
   value: { fontFamily: fonts.bodyHeavy, fontSize: fontSize.body, color: colors.ink },
-  input: { height: 48, borderRadius: 12, borderWidth: border.thin, borderColor: colors.borderNeutral, backgroundColor: colors.surface, paddingHorizontal: space.lg, fontFamily: fonts.body, fontSize: fontSize.body, color: colors.ink },
 });

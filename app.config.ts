@@ -31,6 +31,12 @@ const updatesConfig: Pick<ExpoConfig, 'updates' | 'runtimeVersion'> = EAS_PROJEC
     }
   : { updates: { enabled: false } };
 
+// Google Sign-In: the iOS URL scheme is the reversed iOS client id (com.googleusercontent.apps.<id>); without it the plugin is skipped.
+const GOOGLE_IOS_URL_SCHEME = process.env.EXPO_PUBLIC_GOOGLE_IOS_URL_SCHEME ?? '';
+const googlePlugins: NonNullable<ExpoConfig['plugins']> = GOOGLE_IOS_URL_SCHEME
+  ? [['@react-native-google-signin/google-signin', { iosUrlScheme: GOOGLE_IOS_URL_SCHEME }]]
+  : [];
+
 const MIC_PERMISSION = '$(PRODUCT_NAME) uses the microphone to give drawings a silly voice.';
 
 // Builds the full Expo config; the iOS Screen Time pieces are added only when the flag is on (A4).
@@ -51,6 +57,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       appleTeamId: APPLE_TEAM_ID,
       deploymentTarget: '17.0',
       supportsTablet: true,
+      usesAppleSignIn: true,
       requireFullScreen: true,
       icon: './assets/expo.icon',
       infoPlist: {
@@ -137,6 +144,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
             "$(PRODUCT_NAME) uses speech recognition to turn your child's spoken idea into text on this device.",
         },
       ],
+      'expo-apple-authentication',
+      ...googlePlugins,
       ...screenTimePlugins,
     ],
     experiments: { typedRoutes: true, reactCompiler: true },

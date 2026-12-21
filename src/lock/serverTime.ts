@@ -1,8 +1,8 @@
-// Server time offset (A4 Clock rules): server_now() RPC on launch and every 10 min; stored in app_meta.
+// Server time offset (A4 Clock rules): reads the HTTP Date header from Google on launch and every 10 min; stored in app_meta.
 import { getMeta, setMeta } from '@/db/repositories/metaRepo';
-import { getSupabase } from '@/services/supabase';
 
 export const SERVER_OFFSET_KEY = 'server_offset_ms';
+const TIME_URL = 'https://www.googleapis.com/generate_204';
 
 let cached: number | null = null;
 
@@ -22,18 +22,22 @@ export async function loadServerOffset(): Promise<number | null> {
   return cached;
 }
 
-// Asks Supabase for the time and stores the offset; returns it, or null when offline / not configured.
+// Offset from a Date header and the request's send/receive times (null when unusable).
+export function offsetFromDateHeader(header: string | null, sentAt: number, receivedAt: number): number | null {
+  if (!header) return null;
+  const t = Date.parse(header);
+  if (!Number.isFinite(t)) return null;
+  return Math.round(t + 500 - (sentAt + receivedAt) / 2); // Date has 1 s resolution: assume the middle of that second
+}
+
+// Fetches the time and stores the offset; null when offline.
 export async function syncServerTime(): Promise<number | null> {
-  const sb = getSupabase();
-  if (!sb) return null;
   try {
     const sentAt = Date.now();
-    const { data, error } = await sb.rpc('server_now');
-    if (error || typeof data !== 'string') return null;
-    const receivedAt = Date.now();
-    const offset = Date.parse(data) - (sentAt + receivedAt) / 2;
-    if (!Number.isFinite(offset)) return null;
-    cached = Math.round(offset);
+    const res = await fetch(TIME_URL, { method: 'GET', cache: 'no-store' });
+    const offset = offsetFromDateHeader(res.headers.get('date'), sentAt, Date.now());
+    if (offset === null) return null;
+    cached = offset;
     await setMeta(SERVER_OFFSET_KEY, String(cached));
     return cached;
   } catch (e) {

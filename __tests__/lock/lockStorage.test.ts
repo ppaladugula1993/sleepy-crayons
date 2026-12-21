@@ -6,7 +6,7 @@ import { createLockState } from '@/lock/lockEngine';
 import { clearLockState, loadLockState, lockKey, saveLockState } from '@/lock/lockStorage';
 import { useLockStore } from '@/lock/lockStore';
 import { getServerOffset, loadServerOffset, SERVER_OFFSET_KEY, syncServerTime } from '@/lock/serverTime';
-import { secureSessionStorage } from '@/services/supabase';
+import { secureSessionStorage } from '@/services/secureChunks';
 import type { TimeRules } from '@/types/models';
 
 import { secureStoreData } from '../helpers/mockNative';
@@ -15,10 +15,7 @@ import { createTestDb } from '../helpers/nodeDb';
 jest.mock('expo-secure-store', () => jest.requireActual('../helpers/mockNative').secureStoreMock);
 
 const mockServerIso = { value: '' };
-jest.mock('@/services/supabase', () => ({
-  ...jest.requireActual('@/services/supabase'),
-  getSupabase: () => ({ rpc: async () => ({ data: mockServerIso.value, error: null }) }),
-}));
+globalThis.fetch = jest.fn(async () => ({ headers: { get: (h: string) => (h.toLowerCase() === 'date' ? new Date(mockServerIso.value).toUTCString() : null) } })) as never;
 
 const clock = { uptimeMs: 5000, bootId: 'b', wallMs: Date.UTC(2026, 9, 5, 15), serverOffsetMs: null };
 

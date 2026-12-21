@@ -2,7 +2,7 @@
 import { Redirect, Stack, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 
-import { runSync } from '@/services/sync';
+import { runSync } from '@/services/backup';
 import { isParentUnlocked, useParentStore } from '@/state/parentStore';
 import { colors } from '@/theme/tokens';
 

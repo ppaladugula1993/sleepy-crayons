@@ -1,5 +1,5 @@
 // Client copy of the kid-text blocklist (A7 Blocklist): whole words, case-insensitive, plus personal-info patterns.
-// The server keeps the master copy in supabase/functions/_shared/blocklist.ts; the owner reviews both.
+// The parked AI server kept a copy of this list (git history: supabase/functions/_shared/blocklist.ts).
 export const BLOCKED_WORDS: readonly string[] = [
   'kill', 'killer', 'dead', 'death', 'die', 'blood', 'bloody', 'gun', 'guns', 'knife', 'sword', 'bomb', 'shoot', 'war', 'murder', 'stab',
   'zombie', 'demon', 'devil', 'ghost', 'skeleton', 'skull', 'horror', 'scary', 'creepy', 'nightmare',

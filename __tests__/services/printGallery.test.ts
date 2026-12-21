@@ -1,16 +1,12 @@
-import { newShareToken } from '@/services/familyGallery';
+import { galleryFileName } from '@/services/familyGallery';
 import { stickerSheetHtml, storyBookHtml } from '@/services/print';
 import { isFamilyTile } from '@/state/features';
 
-jest.mock('@/services/supabase', () => ({ getSupabase: () => null }));
-jest.mock('@/services/auth', () => ({ ensureFamily: async () => null }));
 jest.mock('@/services/files', () => ({ readBase64: jest.fn() }));
 
 describe('print + gallery + gating', () => {
-  it('makes a 32-char url-safe token', () => {
-    const t = newShareToken(new Uint8Array(24).fill(255));
-    expect(t).toHaveLength(32);
-    expect(t).toMatch(/^[A-Za-z0-9_-]{32}$/);
+  it('names shared drawings by date and id, never by kid', () => {
+    expect(galleryFileName('abcdef1234567890', Date.UTC(2026, 11, 21))).toBe('2026-12-21_abcdef12.png');
   });
   it('caps the sticker sheet at 12', () => {
     expect(stickerSheetHtml(Array(20).fill('AA')).match(/<img/g)).toHaveLength(12);

@@ -9,10 +9,10 @@ import { ParentScreen } from '@/components/parent/ParentScreen';
 import { SettingRow } from '@/components/parent/SettingRow';
 import { listArtworks, type ArtworkRecord } from '@/db/repositories/artworkRepo';
 import { listStories } from '@/db/repositories/storyRepo';
-import { useAuth } from '@/services/auth';
-import { activeShareToken, createShareLink, galleryUrl, revokeShareLinks, shareArtwork } from '@/services/familyGallery';
+import { useAccount } from '@/services/account';
+import { activeShareLink, createShareLink, revokeShareLinks, shareArtwork } from '@/services/familyGallery';
 import { printStickerSheet, printStoryBook } from '@/services/print';
-import { hasSyncConsent, pendingCount, runSync, setSyncConsent } from '@/services/sync';
+import { hasSyncConsent, pendingCount, runSync, setSyncConsent } from '@/services/backup';
 import { useSessionStore } from '@/state/sessionStore';
 import { usePlan } from '@/state/usePlan';
 import { colors, fonts, fontSize } from '@/theme/tokens';
@@ -21,23 +21,24 @@ import type { Story } from '@/types/feature';
 // Art & sharing screen.
 export function ArtSharingScreen() {
   const kidId = useSessionStore((s) => s.activeKidId);
-  const { email } = useAuth();
+  const { account } = useAccount();
+  const google = account?.provider === 'google';
   const plan = usePlan();
   const [backup, setBackup] = useState(false);
   const [pending, setPending] = useState(0);
-  const [token, setToken] = useState<string | null>(null);
+  const [link, setLink] = useState<string | null>(null);
   const [arts, setArts] = useState<ArtworkRecord[]>([]);
   const [stories, setStories] = useState<Story[]>([]);
 
   const load = useCallback(() => {
     hasSyncConsent().then(setBackup).catch(() => undefined);
     pendingCount().then(setPending).catch(() => undefined);
-    if (email) activeShareToken().then(setToken).catch(() => undefined);
+    if (google) activeShareLink().then(setLink).catch(() => undefined);
     if (kidId) {
       listArtworks(kidId, { excludeActivities: ['flipbook_frame'] }).then((a) => setArts(a.slice(0, 24))).catch(() => undefined);
       listStories(kidId).then(setStories).catch(() => undefined);
     }
-  }, [email, kidId]);
+  }, [google, kidId]);
   useEffect(load, [load]);
 
   if (!plan.family) {
@@ -52,8 +53,8 @@ export function ArtSharingScreen() {
   }
 
   const toggleBackup = async (on: boolean) => {
-    if (on && !email) {
-      Alert.alert('Parent account needed', 'Sign in under Account to back up art.');
+    if (on && !google) {
+      Alert.alert('Google account needed', 'Sign in with Google under Account to back up art to your Google Drive.');
       return;
     }
     await setSyncConsent(on);
@@ -70,23 +71,23 @@ export function ArtSharingScreen() {
   return (
     <ParentScreen title="Art & sharing">
       <ParentCard title="Backup">
-        <Text style={styles.text}>Copies drawings (pictures only) and settings to your parent account. Strokes, photos and voice clips stay on this device.</Text>
+        <Text style={styles.text}>Copies drawings (pictures only) and settings to a hidden app folder in your own Google Drive. Strokes, photos and voice clips stay on this device.</Text>
         <SettingRow label="Back up art" toggle={{ value: backup, onChange: (v) => void toggleBackup(v) }} last={!backup} />
         {backup ? <SettingRow label="Waiting to upload" value={`${pending}`} onPress={() => void runSync().then(load)} last /> : null}
       </ParentCard>
       <ParentCard title="Family Gallery">
-        {!email ? <Text style={styles.text}>Sign in under Account to make a private link for family.</Text> : null}
-        {email && !token ? <ParentButton label="Create private link" onPress={() => void createShareLink().then(setToken)} /> : null}
-        {token ? (
+        {!google ? <Text style={styles.text}>Sign in with Google under Account to share a private Google Drive folder with family.</Text> : null}
+        {google && !link ? <ParentButton label="Create private link" onPress={() => void createShareLink().then(setLink)} /> : null}
+        {link ? (
           <>
             <Text style={styles.text} selectable>
-              {galleryUrl(token)}
+              {link}
             </Text>
-            <ParentButton label="Share link" onPress={() => void Share.share({ message: galleryUrl(token) })} />
-            <ParentButton label="Turn off link" variant="secondary" onPress={() => void revokeShareLinks().then(() => setToken(null))} />
+            <ParentButton label="Share link" onPress={() => void Share.share({ message: link })} />
+            <ParentButton label="Turn off link" variant="secondary" onPress={() => void revokeShareLinks().then(() => setLink(null))} />
           </>
         ) : null}
-        {email
+        {google
           ? arts.map((a, i) => (
               <SettingRow
                 key={a.id}

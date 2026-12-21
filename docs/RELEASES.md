@@ -5,7 +5,7 @@ Most changes ship in minutes, straight to phones:
 | Change | How it ships |
 | --- | --- |
 | Screens, games, bug fixes, text, layout, built-in content (coloring pages, books, lessons) | `scripts/release.sh production "message"` — no review |
-| Extra coloring packs | Upload to Supabase Storage `content` bucket + edit `catalog.json` — no release at all (see below) |
+| Extra coloring packs | Upload PNGs + edit `catalog.json` on the content host — no release at all (see below) |
 | New native library, permission text, icon/splash, Screen Time, app version | New store build: `eas build -p all --profile production` + submit |
 
 ## One-time setup
@@ -19,10 +19,10 @@ Most changes ship in minutes, straight to phones:
 - Phones check on launch (`checkAutomatically: ON_LOAD`, no waiting): the new version is used from the next launch.
 
 ## Content packs (no release at all)
-The app reads `catalog.json` from the public Supabase Storage bucket `content` (see `src/services/contentPacks.ts`). Each entry adds a coloring page:
+The app reads `catalog.json` from `EXPO_PUBLIC_CONTENT_URL` (any https static host, e.g. Vercel Blob; see `src/services/contentPacks.ts`). Each entry adds a coloring page; its `url` must be under that same host folder:
 
 ```json
-{ "version": 1, "pages": [ { "id": "pack1_dino", "title": "Dino", "category": "fantasy", "url": "https://<project>.supabase.co/storage/v1/object/public/content/pages/pack1_dino.png" } ] }
+{ "version": 1, "pages": [ { "id": "pack1_dino", "title": "Dino", "category": "fantasy", "url": "https://<content-host>/pages/pack1_dino.png" } ] }
 ```
 
 Pages must be 1024×1024 PNG, pure black lines on white, closed shapes. New pages are Family-only. Downloaded once and kept on the device for offline use.

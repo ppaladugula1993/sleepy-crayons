@@ -76,3 +76,24 @@ jest.mock('react-native-purchases', () => ({
     restorePurchases: jest.fn(() => Promise.resolve({ entitlements: { active: {} } })),
   },
 }));
+
+// Google Sign-In / Sign in with Apple are native; tests drive them through these mocks.
+jest.mock('@react-native-google-signin/google-signin', () => ({
+  GoogleSignin: {
+    configure: jest.fn(),
+    hasPlayServices: jest.fn(async () => true),
+    signIn: jest.fn(async () => ({ type: 'success', data: { user: { id: 'g1', email: 'parent@example.com', name: 'Pat' } } })),
+    signInSilently: jest.fn(async () => ({ type: 'success' })),
+    signOut: jest.fn(async () => null),
+    revokeAccess: jest.fn(async () => null),
+    hasPreviousSignIn: jest.fn(() => true),
+    getCurrentUser: jest.fn(() => ({ user: { id: 'g1' } })),
+    getTokens: jest.fn(async () => ({ accessToken: 'test-token', idToken: 'id' })),
+  },
+  statusCodes: {},
+}));
+jest.mock('expo-apple-authentication', () => ({
+  isAvailableAsync: jest.fn(async () => true),
+  signInAsync: jest.fn(async () => ({ user: 'a1', email: null, fullName: { givenName: 'Pat' } })),
+  AppleAuthenticationScope: { EMAIL: 1, FULL_NAME: 0 },
+}));

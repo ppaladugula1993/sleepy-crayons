@@ -19,3 +19,6 @@ Write the ticket ID with each question (A1 rule 6).
 ## Network hosts beyond Supabase/RevenueCat (A1 rule 2)
 - Owner approved ("implement everything") EAS Update: the app downloads code updates from Expo (`u.expo.dev`, `*.expo.dev` asset hosts). Requests carry platform, runtime version and channel only — no personal data, no tracking. Add Expo to the privacy notes when filling App Store / Play data-safety forms (data not collected).
 - `expo-updates` added outside the A1 allowed list for the same reason.
+
+## Network hosts after removing Supabase
+- Allowed now: Google (accounts.google.com, www.googleapis.com — sign-in, Drive, clock check), Apple sign-in (system), RevenueCat, Expo updates, and the optional content host. Still no analytics/ads/tracking. The Supabase project `oagidmdqcnwiuaavssie` is no longer used by the app; the owner can delete it in the Supabase dashboard.

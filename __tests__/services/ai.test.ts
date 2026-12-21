@@ -3,7 +3,7 @@ import { setDbForTesting } from '@/db/database';
 import { setMeta } from '@/db/repositories/metaRepo';
 import { thresholdBW } from '@/games/coloring/threshold';
 import { callAi, mascotLineFor, type AiFailure } from '@/services/ai';
-import { setSupabaseForTesting } from '@/services/supabase';
+import { useAccountStore } from '@/services/account';
 
 import { createTestDb } from '../helpers/nodeDb';
 
@@ -25,13 +25,16 @@ describe('ai client', () => {
 
   it('refuses without consent, and without the internet', async () => {
     setDbForTesting(await createTestDb());
-    const invoke = jest.fn();
-    setSupabaseForTesting({ functions: { invoke }, auth: { getSession: async () => ({ data: { session: {} } }) } } as never);
+    const fetchSpy = jest.fn(async () => ({ ok: false, status: 503 }));
+    globalThis.fetch = fetchSpy as never;
+    process.env.EXPO_PUBLIC_AI_URL = 'https://ai.example.com';
+    useAccountStore.getState().set({ provider: 'google', id: 'google:1', email: null, name: null });
     expect(await callAi('ai-guess', {})).toEqual({ ok: false, code: 'NEEDS_CONSENT' });
     await setMeta('ai_consent', '1');
     expect(await callAi('ai-guess', {})).toEqual({ ok: false, code: 'OFFLINE' });
-    expect(invoke).not.toHaveBeenCalled();
-    setSupabaseForTesting(undefined);
+    delete process.env.EXPO_PUBLIC_AI_URL;
+    expect(await callAi('ai-guess', {})).toEqual({ ok: false, code: 'OFFLINE' });
+    useAccountStore.getState().set(null);
   });
 
   it('thresholds gray to pure black and white', () => {

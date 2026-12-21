@@ -5,7 +5,7 @@ import { getMeta } from '@/db/repositories/metaRepo';
 import { isFeatureOn } from '@/state/features';
 
 import { CONSENT_KEY, isOnline } from './ai';
-import { useAuth } from './auth';
+import { useAccount } from './account';
 
 export interface AiStatus {
   online: boolean;
@@ -17,7 +17,7 @@ const RECHECK_MS = 60_000;
 
 // Live status (re-checked every minute).
 export function useAiStatus(): AiStatus {
-  const { email } = useAuth();
+  const { account } = useAccount();
   const [online, setOnline] = useState(true);
   const [consentFlag, setConsentFlag] = useState(false);
   useEffect(() => {
@@ -37,7 +37,7 @@ export function useAiStatus(): AiStatus {
       clearInterval(t);
     };
   }, []);
-  const signedIn = !!email;
+  const signedIn = !!account;
   if (!isFeatureOn('ai')) return { online: false, consented: false, signedIn };
   return { online, consented: consentFlag && signedIn, signedIn };
 }
