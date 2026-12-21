@@ -7,6 +7,8 @@ import { coloringSource, getColoringPage } from '@/content/coloringPages';
 import { fileUri, readBase64, writeBase64 } from '@/services/files';
 import { useSessionStore } from '@/state/sessionStore';
 
+import { packPagePath } from '@/services/contentPacks';
+
 import { aiPagePath } from './aiPages';
 import { buildWallMask, emptyLayer, tapFill, WORK_SIZE } from './floodFill';
 import { imageFromRgba, readScaledPixels, rgbaFromPngBase64, rgbaToPngBase64 } from './skiaPixels';
@@ -22,6 +24,7 @@ async function resolveSource(pageId: string): Promise<number | string | null> {
     const kidId = useSessionStore.getState().activeKidId;
     return kidId ? fileUri(aiPagePath(kidId, pageId.slice(3))) : null;
   }
+  if (pageId.startsWith('pack-')) return fileUri(packPagePath(pageId.slice(5)));
   const page = getColoringPage(pageId);
   const src = page ? coloringSource(page) : undefined;
   return typeof src === 'number' ? src : null;

@@ -14,6 +14,7 @@ import { usePlan } from '@/state/usePlan';
 import { listAiResults } from '@/db/repositories/aiResultRepo';
 import { getMeta } from '@/db/repositories/metaRepo';
 import { aiIdeaKey, aiPagePath } from '@/games/coloring/aiPages';
+import { loadPackPages, type PackPage } from '@/services/contentPacks';
 import { fileExists, fileUri } from '@/services/files';
 import { useSessionStore } from '@/state/sessionStore';
 import { colors, fonts, fontSize, space } from '@/theme/tokens';
@@ -36,6 +37,13 @@ export function ColoringPickerScreen() {
   const kidId = useSessionStore((s) => s.activeKidId);
   const replay = useIntroVoice('intro_coloring');
   const [mine, setMine] = useState<MyPage[]>([]);
+  const [packs, setPacks] = useState<PackPage[]>([]);
+
+  useEffect(() => {
+    loadPackPages()
+      .then(setPacks)
+      .catch(() => undefined);
+  }, []);
   const size = isTablet ? 220 : 150;
 
   useEffect(() => {
@@ -72,7 +80,8 @@ export function ColoringPickerScreen() {
         ) : null}
         {COLORING_CATEGORIES.map((c) => {
           const pages = pagesFor(c.key, ageMode);
-          if (pages.length === 0) return null;
+          const extra = packs.filter((p) => p.category === c.key);
+          if (pages.length === 0 && extra.length === 0) return null;
           return (
             <View key={c.key} style={styles.section}>
               <Text style={styles.h}>{c.title}</Text>
@@ -81,6 +90,9 @@ export function ColoringPickerScreen() {
                   const src = coloringSource(p);
                   return src ? <PageCard key={p.id} title={p.title} source={src} size={size} locked={isLocked(p.id)} onPress={() => (isLocked(p.id) ? gateToPlans() : open(p.id))} /> : null;
                 })}
+                {extra.map((p) => (
+                  <PageCard key={p.id} title={p.title} source={{ uri: p.uri }} size={size} locked={!plan.family} onPress={() => (plan.family ? open(p.id) : gateToPlans())} />
+                ))}
               </ScrollView>
             </View>
           );

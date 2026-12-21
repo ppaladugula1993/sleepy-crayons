@@ -15,3 +15,7 @@ Write the ticket ID with each question (A1 rule 6).
 
 ## YouTube / video content
 - No YouTube work exists in the repo. Embedding YouTube conflicts with Apple Kids Category and Google Families rules (third-party ads/tracking, links out of the app). If wanted, options: (a) our own short how-to-draw videos bundled or streamed from Supabase Storage, (b) YouTube links only inside the parent zone behind the gate. Owner to decide.
+
+## Network hosts beyond Supabase/RevenueCat (A1 rule 2)
+- Owner approved ("implement everything") EAS Update: the app downloads code updates from Expo (`u.expo.dev`, `*.expo.dev` asset hosts). Requests carry platform, runtime version and channel only — no personal data, no tracking. Add Expo to the privacy notes when filling App Store / Play data-safety forms (data not collected).
+- `expo-updates` added outside the A1 allowed list for the same reason.

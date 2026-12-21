@@ -22,6 +22,15 @@ const screenTimePlugins: NonNullable<ExpoConfig['plugins']> = IOS_SCREEN_TIME
   ? [['react-native-device-activity', { appleTeamId: APPLE_TEAM_ID, appGroup: SCREEN_TIME_APP_GROUP }]]
   : [];
 
+// EAS Update (over-the-air JS/asset updates) for this EAS project; EAS_PROJECT_ID overrides it, an empty value turns updates off.
+const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? '6813e97e-1c7f-4d91-b9c0-e980bbeb757a';
+const updatesConfig: Pick<ExpoConfig, 'updates' | 'runtimeVersion'> = EAS_PROJECT_ID
+  ? {
+      runtimeVersion: { policy: 'appVersion' },
+      updates: { url: `https://u.expo.dev/${EAS_PROJECT_ID}`, checkAutomatically: 'ON_LOAD', fallbackToCacheTimeout: 0 },
+    }
+  : { updates: { enabled: false } };
+
 const MIC_PERMISSION = '$(PRODUCT_NAME) uses the microphone to give drawings a silly voice.';
 
 // Builds the full Expo config; the iOS Screen Time pieces are added only when the flag is on (A4).
@@ -32,6 +41,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     slug: 'doodle-den',
     version: '1.0.0',
     scheme: 'doodleden',
+    ...updatesConfig,
     // Tablets landscape, phones portrait: per-idiom lists on iOS, runtime lock (T-003) on Android.
     orientation: 'default',
     userInterfaceStyle: 'light',
@@ -132,7 +142,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     experiments: { typedRoutes: true, reactCompiler: true },
     extra: {
       ...config.extra,
-      eas: { projectId: '6813e97e-1c7f-4d91-b9c0-e980bbeb757a' },
+      eas: { projectId: EAS_PROJECT_ID },
     },
   };
   return withAndroidMinSdk(expoConfig, 26);

@@ -1,25 +1,44 @@
 {
-  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
   "build": {
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_IOS_SCREEN_TIME": "false" }
+      "env": {
+        "EXPO_PUBLIC_IOS_SCREEN_TIME": "false"
+      },
+      "channel": "development"
     },
     "preview": {
       "distribution": "internal",
-      "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_IOS_SCREEN_TIME": "false" }
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_IOS_SCREEN_TIME": "false"
+      },
+      "channel": "preview"
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_IOS_SCREEN_TIME": "false" }
+      "env": {
+        "EXPO_PUBLIC_IOS_SCREEN_TIME": "false"
+      },
+      "channel": "production"
     }
   },
   "submit": {
     "production": {
-      "ios": { "ascAppId": "6819075440", "appleTeamId": "KSD8FCH7C9" },
-      "android": { "track": "internal" }
+      "ios": {
+        "ascAppId": "6819075440",
+        "appleTeamId": "KSD8FCH7C9"
+      },
+      "android": {
+        "track": "internal"
+      }
     }
   }
 }
