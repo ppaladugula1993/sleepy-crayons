@@ -9,6 +9,8 @@ import { CountArt } from '@/components/kid/icons/CountArt';
 import { RhymeArt } from '@/components/kid/icons/RhymeArt';
 import { ShelfAbcArt } from '@/components/kid/icons/ShelfAbcArt';
 import { SoundsArt } from '@/components/kid/icons/SoundsArt';
+import { AnimalSoundsArt } from '@/components/kid/icons/AnimalSoundsArt';
+import { OppositesArt } from '@/components/kid/icons/OppositesArt';
 import { AquariumArt } from '@/components/kid/icons/AquariumArt';
 import { ColorPopArt } from '@/components/kid/icons/ColorPopArt';
 import { DotsArt } from '@/components/kid/icons/DotsArt';
@@ -53,7 +55,7 @@ export type TileKey =
   | 'aquarium' | 'racetrack' | 'zoo' | 'ramps' | 'music' | 'jigsaw' | 'arwall'
   | 'trace' | 'mixing'
   | 'pixel' | 'spin' | 'splat' | 'memory' | 'dots' | 'colorpop' | 'shapes'
-  | 'abc' | 'sounds' | 'rhymes' | 'builder' | 'books' | 'counting'
+  | 'abc' | 'sounds' | 'rhymes' | 'builder' | 'books' | 'counting' | 'animals' | 'opposites'
   | 'coloring_maker' | 'magic_sketch' | 'story_maker'
   | 'gallery' | 'stories' | 'museum' | 'stickers';
 
@@ -112,6 +114,8 @@ export const TILES: TileDef[] = [
   { key: 'trace', title: 'Trace & Learn', shelf: 'learn', tint: 'leaf', route: '/trace', Art: TraceArt },
   { key: 'mixing', title: 'Mixing Lab', shelf: 'learn', tint: 'grape', route: '/mixing-lab', Art: MixingArt },
   { key: 'counting', title: 'Count With Me', shelf: 'learn', tint: 'sky', route: '/counting', Art: CountArt },
+  { key: 'animals', title: 'Animal Sounds', shelf: 'learn', tint: 'leaf', route: '/animal-sounds', Art: AnimalSoundsArt },
+  { key: 'opposites', title: 'Opposites', shelf: 'learn', tint: 'grape', route: '/opposites', Art: OppositesArt },
   { key: 'dots', title: 'Dot-to-Dot', shelf: 'learn', tint: 'sun', route: '/dots', Art: DotsArt },
   { key: 'colorpop', title: 'Color Pop', shelf: 'learn', tint: 'sky', route: '/color-pop', Art: ColorPopArt },
   { key: 'shapes', title: 'Shape Builder', shelf: 'learn', tint: 'orange', route: '/shapes', Art: ShapesArt },

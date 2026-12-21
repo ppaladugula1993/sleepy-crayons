@@ -1359,6 +1359,492 @@
      "text": "Five fingers!"
     }
    ]
+  },
+  {
+   "id": "the-cat-naps",
+   "title": "The Cat Naps",
+   "cover": "😺",
+   "pages": [
+    {
+     "emoji": "😺",
+     "text": "The cat is sleepy."
+    },
+    {
+     "emoji": "🛏️",
+     "text": "The cat gets on the bed."
+    },
+    {
+     "emoji": "💤",
+     "text": "The cat naps and naps."
+    },
+    {
+     "emoji": "🐭",
+     "text": "A mouse runs by."
+    },
+    {
+     "emoji": "😸",
+     "text": "The cat wakes up!"
+    }
+   ]
+  },
+  {
+   "id": "rain-rain",
+   "title": "Rain, Rain",
+   "cover": "🌧️",
+   "pages": [
+    {
+     "emoji": "🌧️",
+     "text": "Look, it is raining."
+    },
+    {
+     "emoji": "☂️",
+     "text": "I have my umbrella."
+    },
+    {
+     "emoji": "🥾",
+     "text": "I jump in a puddle."
+    },
+    {
+     "emoji": "🌈",
+     "text": "Now I see a rainbow."
+    },
+    {
+     "emoji": "☀️",
+     "text": "Hello again, sun!"
+    }
+   ]
+  },
+  {
+   "id": "the-bus",
+   "title": "The Bus",
+   "cover": "🚌",
+   "pages": [
+    {
+     "emoji": "🚌",
+     "text": "Here comes the bus."
+    },
+    {
+     "emoji": "🧒",
+     "text": "I get on the bus."
+    },
+    {
+     "emoji": "🛣️",
+     "text": "The bus goes down the road."
+    },
+    {
+     "emoji": "🏫",
+     "text": "The bus stops at school."
+    },
+    {
+     "emoji": "👋",
+     "text": "Bye, bus!"
+    }
+   ]
+  },
+  {
+   "id": "snow-day",
+   "title": "Snow Day",
+   "cover": "⛄",
+   "pages": [
+    {
+     "emoji": "❄️",
+     "text": "Snow is falling."
+    },
+    {
+     "emoji": "🧤",
+     "text": "I put on my mittens."
+    },
+    {
+     "emoji": "⛄",
+     "text": "I make a snowman."
+    },
+    {
+     "emoji": "🛷",
+     "text": "I go down the hill."
+    },
+    {
+     "emoji": "☕",
+     "text": "Now I am warm."
+    }
+   ]
+  },
+  {
+   "id": "bugs",
+   "title": "Bugs",
+   "cover": "🐞",
+   "pages": [
+    {
+     "emoji": "🐞",
+     "text": "A ladybug is red."
+    },
+    {
+     "emoji": "🐝",
+     "text": "A bee is yellow."
+    },
+    {
+     "emoji": "🐛",
+     "text": "A caterpillar is green."
+    },
+    {
+     "emoji": "🦋",
+     "text": "A butterfly can fly."
+    },
+    {
+     "emoji": "🔍",
+     "text": "I like to look at bugs!"
+    }
+   ]
+  },
+  {
+   "id": "shapes",
+   "title": "Shapes",
+   "cover": "🔷",
+   "pages": [
+    {
+     "emoji": "⚪",
+     "text": "This is a circle."
+    },
+    {
+     "emoji": "🟥",
+     "text": "This is a square."
+    },
+    {
+     "emoji": "🔺",
+     "text": "This is a triangle."
+    },
+    {
+     "emoji": "⭐",
+     "text": "This is a star."
+    },
+    {
+     "emoji": "❤️",
+     "text": "This is a heart!"
+    }
+   ]
+  },
+  {
+   "id": "bath-time",
+   "title": "Bath Time",
+   "cover": "🛁",
+   "pages": [
+    {
+     "emoji": "🛁",
+     "text": "It is bath time."
+    },
+    {
+     "emoji": "🫧",
+     "text": "I see lots of bubbles."
+    },
+    {
+     "emoji": "🦆",
+     "text": "My duck can float."
+    },
+    {
+     "emoji": "🧼",
+     "text": "I wash my hands."
+    },
+    {
+     "emoji": "🧸",
+     "text": "Now I am clean!"
+    }
+   ]
+  },
+  {
+   "id": "the-garden",
+   "title": "The Garden",
+   "cover": "🌻",
+   "pages": [
+    {
+     "emoji": "🌱",
+     "text": "I plant a seed."
+    },
+    {
+     "emoji": "💧",
+     "text": "I give it water."
+    },
+    {
+     "emoji": "☀️",
+     "text": "The sun helps it grow."
+    },
+    {
+     "emoji": "🌻",
+     "text": "Now it is a big flower!"
+    },
+    {
+     "emoji": "🐝",
+     "text": "A bee comes to say hi."
+    }
+   ]
+  },
+  {
+   "id": "at-the-park",
+   "title": "At the Park",
+   "cover": "🛝",
+   "pages": [
+    {
+     "emoji": "🛝",
+     "text": "I go down the slide."
+    },
+    {
+     "emoji": "🪁",
+     "text": "I fly my kite."
+    },
+    {
+     "emoji": "⚽",
+     "text": "I kick the ball."
+    },
+    {
+     "emoji": "🦆",
+     "text": "I see the ducks."
+    },
+    {
+     "emoji": "🍦",
+     "text": "I get ice cream!"
+    }
+   ]
+  },
+  {
+   "id": "my-pet",
+   "title": "My Pet",
+   "cover": "🐶",
+   "pages": [
+    {
+     "emoji": "🐶",
+     "text": "This is my dog."
+    },
+    {
+     "emoji": "🦴",
+     "text": "My dog likes bones."
+    },
+    {
+     "emoji": "🎾",
+     "text": "My dog likes to play."
+    },
+    {
+     "emoji": "🛁",
+     "text": "My dog does not like baths!"
+    },
+    {
+     "emoji": "❤️",
+     "text": "I love my dog."
+    }
+   ]
+  },
+  {
+   "id": "night-sky",
+   "title": "Night Sky",
+   "cover": "🌙",
+   "pages": [
+    {
+     "emoji": "🌙",
+     "text": "I see the moon."
+    },
+    {
+     "emoji": "⭐",
+     "text": "I see a star."
+    },
+    {
+     "emoji": "✨",
+     "text": "I see lots of stars."
+    },
+    {
+     "emoji": "🦉",
+     "text": "I hear an owl."
+    },
+    {
+     "emoji": "😴",
+     "text": "Good night!"
+    }
+   ]
+  },
+  {
+   "id": "trucks",
+   "title": "Trucks",
+   "cover": "🚚",
+   "pages": [
+    {
+     "emoji": "🚒",
+     "text": "The fire truck is red."
+    },
+    {
+     "emoji": "🚚",
+     "text": "The big truck is long."
+    },
+    {
+     "emoji": "🚜",
+     "text": "The tractor is on the farm."
+    },
+    {
+     "emoji": "🚑",
+     "text": "The ambulance helps people."
+    },
+    {
+     "emoji": "🚧",
+     "text": "Beep, beep, go trucks!"
+    }
+   ]
+  },
+  {
+   "id": "fruit-salad",
+   "title": "Fruit Salad",
+   "cover": "🍉",
+   "pages": [
+    {
+     "emoji": "🍎",
+     "text": "I cut an apple."
+    },
+    {
+     "emoji": "🍌",
+     "text": "I add a banana."
+    },
+    {
+     "emoji": "🍇",
+     "text": "I add some grapes."
+    },
+    {
+     "emoji": "🍉",
+     "text": "I add watermelon."
+    },
+    {
+     "emoji": "🥣",
+     "text": "Fruit salad! Yum!"
+    }
+   ]
+  },
+  {
+   "id": "zoo-friends",
+   "title": "Zoo Friends",
+   "cover": "🦒",
+   "pages": [
+    {
+     "emoji": "🦒",
+     "text": "The giraffe is tall."
+    },
+    {
+     "emoji": "🐒",
+     "text": "The monkey can climb."
+    },
+    {
+     "emoji": "🦁",
+     "text": "The lion can roar."
+    },
+    {
+     "emoji": "🐧",
+     "text": "The penguin can waddle."
+    },
+    {
+     "emoji": "🦓",
+     "text": "The zebra has stripes!"
+    }
+   ]
+  },
+  {
+   "id": "i-can-help",
+   "title": "I Can Help",
+   "cover": "🧹",
+   "pages": [
+    {
+     "emoji": "🧹",
+     "text": "I can sweep."
+    },
+    {
+     "emoji": "🧺",
+     "text": "I can fold clothes."
+    },
+    {
+     "emoji": "🍽️",
+     "text": "I can set the table."
+    },
+    {
+     "emoji": "🌷",
+     "text": "I can water plants."
+    },
+    {
+     "emoji": "😊",
+     "text": "I like to help!"
+    }
+   ]
+  },
+  {
+   "id": "birthday",
+   "title": "Birthday",
+   "cover": "🎂",
+   "pages": [
+    {
+     "emoji": "🎈",
+     "text": "Here are balloons."
+    },
+    {
+     "emoji": "🎁",
+     "text": "Here is a gift."
+    },
+    {
+     "emoji": "🎂",
+     "text": "Here is a cake."
+    },
+    {
+     "emoji": "🕯️",
+     "text": "I blow out the candle."
+    },
+    {
+     "emoji": "🎉",
+     "text": "Happy birthday to me!"
+    }
+   ]
+  },
+  {
+   "id": "space-trip",
+   "title": "Space Trip",
+   "cover": "🪐",
+   "pages": [
+    {
+     "emoji": "🚀",
+     "text": "I fly my rocket."
+    },
+    {
+     "emoji": "🌍",
+     "text": "I see the Earth."
+    },
+    {
+     "emoji": "🌙",
+     "text": "I land on the moon."
+    },
+    {
+     "emoji": "🪐",
+     "text": "I see a planet with rings."
+    },
+    {
+     "emoji": "🏠",
+     "text": "Now I fly home."
+    }
+   ]
+  },
+  {
+   "id": "hugs",
+   "title": "Hugs",
+   "cover": "🤗",
+   "pages": [
+    {
+     "emoji": "🐻",
+     "text": "Bear gives a hug."
+    },
+    {
+     "emoji": "🐼",
+     "text": "Panda gives a hug."
+    },
+    {
+     "emoji": "🐨",
+     "text": "Koala gives a hug."
+    },
+    {
+     "emoji": "👨‍👩‍👧",
+     "text": "My family gives a hug."
+    },
+    {
+     "emoji": "🤗",
+     "text": "I give you a hug!"
+    }
+   ]
   }
  ],
  "countItems": [
@@ -1374,5 +1860,259 @@
   "🐥",
   "🍪",
   "🦆"
+ ],
+ "animals": [
+  {
+   "word": "cow",
+   "emoji": "🐮",
+   "sound": "moo"
+  },
+  {
+   "word": "dog",
+   "emoji": "🐶",
+   "sound": "woof woof"
+  },
+  {
+   "word": "cat",
+   "emoji": "🐱",
+   "sound": "meow"
+  },
+  {
+   "word": "duck",
+   "emoji": "🦆",
+   "sound": "quack quack"
+  },
+  {
+   "word": "pig",
+   "emoji": "🐷",
+   "sound": "oink oink"
+  },
+  {
+   "word": "sheep",
+   "emoji": "🐑",
+   "sound": "baa"
+  },
+  {
+   "word": "horse",
+   "emoji": "🐴",
+   "sound": "neigh"
+  },
+  {
+   "word": "lion",
+   "emoji": "🦁",
+   "sound": "roar"
+  },
+  {
+   "word": "owl",
+   "emoji": "🦉",
+   "sound": "hoo hoo"
+  },
+  {
+   "word": "frog",
+   "emoji": "🐸",
+   "sound": "ribbit"
+  },
+  {
+   "word": "bee",
+   "emoji": "🐝",
+   "sound": "buzz"
+  },
+  {
+   "word": "snake",
+   "emoji": "🐍",
+   "sound": "sss"
+  },
+  {
+   "word": "rooster",
+   "emoji": "🐓",
+   "sound": "cock-a-doodle-doo"
+  },
+  {
+   "word": "mouse",
+   "emoji": "🐭",
+   "sound": "squeak"
+  },
+  {
+   "word": "monkey",
+   "emoji": "🐵",
+   "sound": "ooh ooh ah ah"
+  },
+  {
+   "word": "elephant",
+   "emoji": "🐘",
+   "sound": "toot"
+  },
+  {
+   "word": "chick",
+   "emoji": "🐥",
+   "sound": "cheep cheep"
+  },
+  {
+   "word": "goat",
+   "emoji": "🐐",
+   "sound": "maa"
+  },
+  {
+   "word": "wolf",
+   "emoji": "🐺",
+   "sound": "awoo"
+  },
+  {
+   "word": "donkey",
+   "emoji": "🫏",
+   "sound": "hee haw"
+  }
+ ],
+ "opposites": [
+  [
+   {
+    "word": "hot",
+    "emoji": "🔥"
+   },
+   {
+    "word": "cold",
+    "emoji": "🧊"
+   }
+  ],
+  [
+   {
+    "word": "big",
+    "emoji": "🐘"
+   },
+   {
+    "word": "small",
+    "emoji": "🐭"
+   }
+  ],
+  [
+   {
+    "word": "day",
+    "emoji": "☀️"
+   },
+   {
+    "word": "night",
+    "emoji": "🌙"
+   }
+  ],
+  [
+   {
+    "word": "happy",
+    "emoji": "😀"
+   },
+   {
+    "word": "sad",
+    "emoji": "😢"
+   }
+  ],
+  [
+   {
+    "word": "up",
+    "emoji": "⬆️"
+   },
+   {
+    "word": "down",
+    "emoji": "⬇️"
+   }
+  ],
+  [
+   {
+    "word": "fast",
+    "emoji": "🐆"
+   },
+   {
+    "word": "slow",
+    "emoji": "🐢"
+   }
+  ],
+  [
+   {
+    "word": "awake",
+    "emoji": "😃"
+   },
+   {
+    "word": "asleep",
+    "emoji": "😴"
+   }
+  ],
+  [
+   {
+    "word": "old",
+    "emoji": "👴"
+   },
+   {
+    "word": "young",
+    "emoji": "👶"
+   }
+  ],
+  [
+   {
+    "word": "hard",
+    "emoji": "🪨"
+   },
+   {
+    "word": "soft",
+    "emoji": "🧸"
+   }
+  ],
+  [
+   {
+    "word": "loud",
+    "emoji": "📢"
+   },
+   {
+    "word": "quiet",
+    "emoji": "🤫"
+   }
+  ],
+  [
+   {
+    "word": "full",
+    "emoji": "🔋"
+   },
+   {
+    "word": "empty",
+    "emoji": "🪫"
+   }
+  ],
+  [
+   {
+    "word": "wet",
+    "emoji": "🌧️"
+   },
+   {
+    "word": "dry",
+    "emoji": "🏜️"
+   }
+  ],
+  [
+   {
+    "word": "tall",
+    "emoji": "🦒"
+   },
+   {
+    "word": "short",
+    "emoji": "🐧"
+   }
+  ],
+  [
+   {
+    "word": "open",
+    "emoji": "📖"
+   },
+   {
+    "word": "closed",
+    "emoji": "📕"
+   }
+  ],
+  [
+   {
+    "word": "left",
+    "emoji": "⬅️"
+   },
+   {
+    "word": "right",
+    "emoji": "➡️"
+   }
+  ]
  ]
 }

@@ -33,6 +33,12 @@ export const BUILD_WORDS: PictureWord[] = data.build;
 export const BOOKS: ReadBook[] = data.books;
 export const COUNT_ITEMS: string[] = data.countItems;
 
+export interface AnimalSound extends PictureWord {
+  sound: string;
+}
+export const ANIMALS: AnimalSound[] = data.animals;
+export const OPPOSITES: [PictureWord, PictureWord][] = data.opposites.map((p) => [p[0], p[1]] as [PictureWord, PictureWord]);
+
 // Letter entry by capital letter.
 export function getLetter(letter: string): PhonicsLetter | undefined {
   return LETTERS.find((l) => l.letter === letter.toUpperCase());

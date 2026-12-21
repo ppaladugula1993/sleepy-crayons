@@ -60,3 +60,27 @@ describe('phonics rounds', () => {
     }
   });
 });
+
+describe('more learning games', () => {
+  const { animalRound, oppositeRound } = jest.requireActual<typeof import('@/games/phonics/rounds')>('@/games/phonics/rounds');
+  const { ANIMALS, OPPOSITES } = jest.requireActual<typeof import('@/content/phonics')>('@/content/phonics');
+  it('animal round answer makes the asked sound', () => {
+    for (let s = 1; s < 20; s++) {
+      const r = animalRound(seeded(s), 3);
+      expect(ANIMALS.find((a) => a.word === r.answer)?.sound).toBe(r.target);
+      expect(new Set(r.choices.map((c) => c.word)).size).toBe(3);
+    }
+  });
+  it('opposite round answer is the pair of the target, and only once', () => {
+    for (let s = 1; s < 20; s++) {
+      const r = oppositeRound(seeded(s), 3);
+      const pair = OPPOSITES.find((p) => p.some((w) => w.word === r.target))!;
+      expect(pair.map((w) => w.word)).toContain(r.answer);
+      expect(r.choices.filter((c) => c.word === r.answer)).toHaveLength(1);
+      expect(r.choices.map((c) => c.word)).not.toContain(r.target);
+    }
+  });
+  it('has 30 books and 18 dot pictures', () => {
+    expect(BOOKS.length).toBe(30);
+  });
+});

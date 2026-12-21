@@ -1,5 +1,5 @@
 // Phonics game rounds (pure, seedable): first sounds, rhymes, word building, counting.
-import { BUILD_WORDS, LETTERS, RHYME_FAMILIES, WORDS, type PictureWord } from '@/content/phonics';
+import { ANIMALS, BUILD_WORDS, LETTERS, OPPOSITES, RHYME_FAMILIES, WORDS, type PictureWord } from '@/content/phonics';
 import { shuffle } from '@/games/mini/palette';
 
 export interface ChoiceRound {
@@ -68,4 +68,19 @@ export function countRound(rnd: () => number, max: number, items: string[]): { i
   const opts = new Set<number>([count]);
   while (opts.size < 3) opts.add(1 + Math.floor(rnd() * Math.max(max, 3)));
   return { item, count, choices: shuffle([...opts], rnd) };
+}
+
+// "Who says moo?" round.
+export function animalRound(rnd: () => number, choices = 3): ChoiceRound {
+  const picks = shuffle(ANIMALS, rnd).slice(0, choices);
+  const right = picks[0];
+  return { prompt: `Who says ${right.sound}?`, target: right.sound, choices: shuffle(picks, rnd), answer: right.word };
+}
+
+// "What is the opposite of hot?" round.
+export function oppositeRound(rnd: () => number, choices = 3): ChoiceRound {
+  const pairs = shuffle(OPPOSITES, rnd);
+  const [a, b] = rnd() < 0.5 ? pairs[0] : [pairs[0][1], pairs[0][0]];
+  const others = pairs.slice(1, choices).map((p) => p[Math.floor(rnd() * 2)]);
+  return { prompt: `What is the opposite of ${a.word}?`, target: a.word, choices: shuffle([b, ...others], rnd), answer: b.word };
 }
