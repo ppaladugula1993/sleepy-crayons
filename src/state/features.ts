@@ -17,7 +17,7 @@ export function isFeatureOn(key: FeatureKey): boolean {
 }
 
 // Home tiles that need the Family plan. Magic tiles are gated separately by the server (A7).
-export const FAMILY_TILES: ReadonlySet<string> = new Set(['guided', 'kaleidoscope', 'flipbook', 'paper', 'racetrack', 'zoo', 'ramps', 'music', 'jigsaw', 'arwall', 'museum', 'spin', 'memory', 'dots', 'shapes']);
+export const FAMILY_TILES: ReadonlySet<string> = new Set(['guided', 'kaleidoscope', 'flipbook', 'paper', 'racetrack', 'zoo', 'ramps', 'music', 'jigsaw', 'arwall', 'museum', 'spin', 'memory', 'dots', 'shapes', 'rhymes', 'builder', 'books', 'counting']);
 
 // Parent features that need the Family plan.
 export type FamilyFeature = 'extraKids' | 'backup' | 'familyGallery' | 'printing';

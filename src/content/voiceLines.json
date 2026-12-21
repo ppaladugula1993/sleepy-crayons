@@ -256,5 +256,12 @@
   "guided_butterfly_1": "Draw a long body.",
   "guided_butterfly_2": "Add two big wings on top.",
   "guided_butterfly_3": "Add two small wings below.",
-  "guided_butterfly_4": "Draw two feelers."
+  "guided_butterfly_4": "Draw two feelers.",
+  "shelf_abc": "A B C",
+  "intro_abc": "Tap a letter to hear its sound!",
+  "intro_sounds": "Listen to the sound, then tap the picture that starts with it!",
+  "intro_rhymes": "Find the word that rhymes!",
+  "intro_builder": "Tap the letters in order to build the word!",
+  "intro_books": "Pick a book. I will read it with you!",
+  "intro_counting": "Let's count together!"
 }

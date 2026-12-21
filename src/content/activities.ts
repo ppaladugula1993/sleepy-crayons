@@ -2,6 +2,13 @@
 import type { ComponentType } from 'react';
 
 import type { TintKey } from '@/components/kid/ActivityTile';
+import { AbcArt } from '@/components/kid/icons/AbcArt';
+import { BooksArt } from '@/components/kid/icons/BooksArt';
+import { BuilderArt } from '@/components/kid/icons/BuilderArt';
+import { CountArt } from '@/components/kid/icons/CountArt';
+import { RhymeArt } from '@/components/kid/icons/RhymeArt';
+import { ShelfAbcArt } from '@/components/kid/icons/ShelfAbcArt';
+import { SoundsArt } from '@/components/kid/icons/SoundsArt';
 import { AquariumArt } from '@/components/kid/icons/AquariumArt';
 import { ColorPopArt } from '@/components/kid/icons/ColorPopArt';
 import { DotsArt } from '@/components/kid/icons/DotsArt';
@@ -39,13 +46,14 @@ import { TraceArt } from '@/components/kid/icons/TraceArt';
 import { ZooArt } from '@/components/kid/icons/ZooArt';
 import type { AgeMode } from '@/types/models';
 
-export type ShelfKey = 'draw' | 'play' | 'learn' | 'magic' | 'stuff';
+export type ShelfKey = 'draw' | 'play' | 'abc' | 'learn' | 'magic' | 'stuff';
 
 export type TileKey =
   | 'draw' | 'coloring' | 'guided' | 'kaleidoscope' | 'flipbook' | 'paper'
   | 'aquarium' | 'racetrack' | 'zoo' | 'ramps' | 'music' | 'jigsaw' | 'arwall'
   | 'trace' | 'mixing'
   | 'pixel' | 'spin' | 'splat' | 'memory' | 'dots' | 'colorpop' | 'shapes'
+  | 'abc' | 'sounds' | 'rhymes' | 'builder' | 'books' | 'counting'
   | 'coloring_maker' | 'magic_sketch' | 'story_maker'
   | 'gallery' | 'stories' | 'museum' | 'stickers';
 
@@ -72,6 +80,7 @@ export interface ShelfDef {
 export const SHELVES: ShelfDef[] = [
   { key: 'draw', title: 'Draw', tint: 'tomato', Art: ShelfDrawArt, voice: 'shelf_draw' },
   { key: 'play', title: 'Play', tint: 'sky', Art: ShelfPlayArt, voice: 'shelf_play' },
+  { key: 'abc', title: 'ABC', tint: 'orange', Art: ShelfAbcArt, voice: 'shelf_abc' },
   { key: 'learn', title: 'Learn', tint: 'leaf', Art: ShelfLearnArt, voice: 'shelf_learn' },
   { key: 'magic', title: 'Magic', tint: 'grape', Art: ShelfMagicArt, voice: 'shelf_magic' },
   { key: 'stuff', title: 'My Stuff', tint: 'sun', Art: ShelfStuffArt, voice: 'shelf_stuff' },
@@ -95,8 +104,14 @@ export const TILES: TileDef[] = [
   { key: 'splat', title: 'Splat Paint', shelf: 'play', tint: 'sun', route: '/splat', Art: SplatArt },
   { key: 'memory', title: 'Memory Match', shelf: 'play', tint: 'grape', route: '/memory', Art: MemoryArt },
   { key: 'arwall', title: 'AR Wall', shelf: 'play', tint: 'navy', route: '/arwall', Art: ArWallArt, bigOnly: true, needsAr: true },
+  { key: 'abc', title: 'ABC Sounds', shelf: 'abc', tint: 'tomato', route: '/abc', Art: AbcArt },
+  { key: 'sounds', title: 'First Sounds', shelf: 'abc', tint: 'grape', route: '/first-sounds', Art: SoundsArt },
+  { key: 'rhymes', title: 'Rhyme Time', shelf: 'abc', tint: 'pink', route: '/rhymes', Art: RhymeArt },
+  { key: 'builder', title: 'Word Builder', shelf: 'abc', tint: 'leaf', route: '/word-builder', Art: BuilderArt },
+  { key: 'books', title: 'Read With Me', shelf: 'abc', tint: 'sun', route: '/books', Art: BooksArt },
   { key: 'trace', title: 'Trace & Learn', shelf: 'learn', tint: 'leaf', route: '/trace', Art: TraceArt },
   { key: 'mixing', title: 'Mixing Lab', shelf: 'learn', tint: 'grape', route: '/mixing-lab', Art: MixingArt },
+  { key: 'counting', title: 'Count With Me', shelf: 'learn', tint: 'sky', route: '/counting', Art: CountArt },
   { key: 'dots', title: 'Dot-to-Dot', shelf: 'learn', tint: 'sun', route: '/dots', Art: DotsArt },
   { key: 'colorpop', title: 'Color Pop', shelf: 'learn', tint: 'sky', route: '/color-pop', Art: ColorPopArt },
   { key: 'shapes', title: 'Shape Builder', shelf: 'learn', tint: 'orange', route: '/shapes', Art: ShapesArt },
